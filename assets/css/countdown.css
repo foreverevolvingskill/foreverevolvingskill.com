@@ -282,5 +282,24 @@
 
 /* The sample reel */
 #see figure { display: grid; justify-items: center; }
-#see .phone { width: min(250px, 56vw); padding: 8px; border-radius: 38px; }
-#see .phone video { border-radius: 30px; }
+/* The phone around the reel: a thin, even bezel, large corner radius and a pill-shaped camera
+   cut-out, in the manner of a current iPhone. Drawn here in CSS; no maker's logo or product image. */
+#see .phone {
+  position: relative; width: min(264px, 60vw); padding: 7px; border-radius: 46px;
+  background: var(--space-raised);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 0 0 2px var(--space-product), 0 0 90px var(--green-glow);
+}
+#see .phone video { border-radius: 39px; }
+#see .phone::before {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  top: 17px; left: 50%; transform: translateX(-50%);
+  width: 31%; height: 21px; border-radius: 999px;
+  background: var(--space-product);
+}
+/* Side buttons, as thin slivers on the frame's edges */
+#see .phone::after {
+  content: ""; position: absolute; pointer-events: none;
+  right: -3px; top: 27%; width: 3px; height: 13%; border-radius: 0 2px 2px 0;
+  background: var(--line-strong);
+}

@@ -67,6 +67,40 @@ var REFERRAL = "";
     s.textContent = two(sec % 60);
   }
 
-  tick();
-  timer = setInterval(tick, 1000);
+  // ROLL-IN. When the page opens the digits spin like a meter and settle, one unit after
+  // another, onto the real time left. Skipped when the visitor asked for less motion,
+  // and when the launch moment has passed.
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SETTLE = [700, 1150, 1600, 2050];   // when days, hours, minutes, seconds stop (ms after opening)
+
+  function start() {
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  if (still || LAUNCH - Date.now() <= 0) { start(); return; }
+
+  var opened = Date.now();
+  function roll() {
+    var passed = Date.now() - opened;
+    var sec = Math.floor((LAUNCH - Date.now()) / 1000);
+    if (sec <= 0 || passed >= SETTLE[3]) { start(); return; }
+    var real = [
+      "" + Math.floor(sec / 86400),
+      two(Math.floor(sec % 86400 / 3600)),
+      two(Math.floor(sec % 3600 / 60)),
+      two(sec % 60)
+    ];
+    var els = [d, h, m, s];
+    for (var i = 0; i < 4; i++) {
+      if (passed >= SETTLE[i]) { els[i].textContent = real[i]; continue; }
+      // Same number of digits as the real value, so nothing changes width while it spins.
+      var out = "";
+      for (var k = 0; k < real[i].length; k++) out += Math.floor(Math.random() * 10);
+      els[i].textContent = out;
+    }
+    // Fast at first, slower as each unit is about to land.
+    setTimeout(roll, 34 + Math.floor(passed / 26));
+  }
+  roll();
 })();
