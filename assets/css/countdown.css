@@ -1,0 +1,286 @@
+/* Countdown page only. Uses the variables from site.css; no raw colours or fonts here. */
+
+/* =====================================================================================
+   Signature loop
+   The full name closes into the three-letter mark, the mark stands inside an endless
+   mirror, then it opens back into the name. Forever, calm. Only transforms and opacity
+   move, inside a box of fixed height, so nothing else on the page ever shifts.
+   ===================================================================================== */
+.sg {
+  /* THE THREE LETTERS OF THE MIRROR COPIES, IN ONE PLACE, each with its width (in em of the
+     heading font, bold). They are the first letters of the three words in the page. */
+  --sg-a: "F";  --sg-a-w: 0.59;
+  --sg-b: "E";  --sg-b-w: 0.615;
+  --sg-c: "S";  --sg-c-w: 0.583;
+
+  /* How it breathes */
+  --sg-time: 10s;        /* one whole cycle: name, close, mirror, open */
+  --sg-zoom: 1.6;        /* the mark is this much bigger than the name */
+  --sg-gap: 0.1;         /* space between the three letters of the mark, in em */
+  --sg-soft: 0.5em;      /* soft edge on the words while they close and open */
+  --sg-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* The mirror */
+  --sg-copies: 12;       /* must match the number of copies in the page */
+  --sg-drift: 3.2s;      /* time one copy takes to drift to the next one's place */
+  --sg-step: 4.5em;      /* depth between two copies */
+  --sg-persp: 10em;      /* how strong the perspective is */
+  --sg-rise: 3em;        /* how far above the mark the vanishing point is */
+  --sg-echo: 0.6;        /* brightness of the nearest copy */
+  --sg-stage: 4.9;       /* height of the whole block, in lines of the name */
+
+  /* Where F, E and S sit in the open name, measured from its middle, in em.
+     Measured once from the heading font; they change only if the name or that font changes. */
+  --sg-word-gap: 0.24em;
+  --sg-n1: -4.4815;
+  --sg-n2: -0.704;
+  --sg-n3: 3.294;
+  --sg-mw: calc(var(--sg-a-w) + var(--sg-b-w) + var(--sg-c-w) + 2 * var(--sg-gap));
+
+  position: relative; z-index: 1;
+  width: min(100% - 2.5rem, var(--page)); margin-inline: auto;
+  height: calc(var(--sig-name-size) * var(--sg-stage));
+  font-family: var(--font-head); font-weight: 700; line-height: 1; color: var(--text);
+  font-size: calc(var(--sig-name-size) * var(--sg-zoom));   /* 1em = the size of the mark */
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+
+/* The name and every mirror copy stand on the same line, at the bottom of the block */
+.sg-line, .sg-copy {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1em;
+  display: flex; justify-content: center; white-space: nowrap;
+}
+.sg-line { align-items: center; }
+
+/* The name. Laid out at the size of the mark and shown smaller, so the letters stay sharp. */
+.sg-name { display: flex; align-items: baseline; transform: scale(calc(1 / var(--sg-zoom))); }
+.sg-w { display: flex; align-items: baseline; text-shadow: var(--sig-glow); }
+.sg-w + .sg-w { margin-left: var(--sg-word-gap); }
+/* First letter of each word: bold, always there. The three of them alone are the mark. */
+.sg-l { font-weight: 700; }
+.sg-copy i:nth-child(1)::before { content: var(--sg-a); }
+.sg-copy i:nth-child(2)::before { content: var(--sg-b); }
+.sg-copy i:nth-child(3)::before { content: var(--sg-c); }
+/* Rest of each word, seen through a window with a soft right edge. To close, the window slides left
+   over the word while the word itself stays where it is, so the word is wiped away from its end. */
+.sg-t {
+  font-weight: 500; color: var(--text-soft); text-shadow: none;
+  padding: 0.3em var(--sg-soft) 0.3em 0; margin: -0.3em calc(var(--sg-soft) * -1) -0.3em 0;
+  -webkit-mask-image: linear-gradient(90deg, var(--text) calc(100% - var(--sg-soft)), transparent);
+  mask-image: linear-gradient(90deg, var(--text) calc(100% - var(--sg-soft)), transparent);
+}
+.sg-t > span { display: block; }
+/* How far each word travels so its first letter lands on its place in the mark */
+.sg-w:nth-child(1) { --tx: calc((var(--sg-mw) / -2 + var(--sg-a-w) / 2 - var(--sg-n1)) * 1em); }
+.sg-w:nth-child(2) { --tx: calc((var(--sg-mw) / -2 + var(--sg-a-w) + var(--sg-gap) + var(--sg-b-w) / 2 - var(--sg-n2)) * 1em); }
+.sg-w:nth-child(3) { --tx: calc((var(--sg-mw) / 2 - var(--sg-c-w) / 2 - var(--sg-n3)) * 1em); }
+
+/* The mirror: copies of the mark going back to a vanishing point above it.
+   Without motion (see the end of this block) they stand still and faint behind the name. */
+.sg-fade { position: absolute; inset: 0; opacity: 0.5; }
+.sg-tunnel {
+  position: absolute; inset: 0;
+  perspective: var(--sg-persp);
+  perspective-origin: 50% calc(100% - 0.5em - var(--sg-rise));
+  transform-style: preserve-3d;
+}
+.sg-copy {
+  align-items: baseline; color: var(--green-tint);
+  transform: translateZ(calc((var(--i) + 1.5) * var(--sg-step) * -1));
+  opacity: calc(0.36 - var(--i) * 0.03);
+}
+.sg-copy i { display: flex; justify-content: center; align-items: baseline; font-style: normal; }
+.sg-copy i + i { margin-left: calc(var(--sg-gap) * 1em); }
+.sg-copy i:nth-child(1) { width: calc(var(--sg-a-w) * 1em); }
+.sg-copy i:nth-child(2) { width: calc(var(--sg-b-w) * 1em); }
+.sg-copy i:nth-child(3) { width: calc(var(--sg-c-w) * 1em); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-name     { animation: sg-zoom var(--sg-time) linear infinite; will-change: transform; }
+  .sg-w        { animation: sg-word var(--sg-time) linear infinite; will-change: transform; }
+  .sg-t        { animation: sg-window var(--sg-time) linear infinite; will-change: transform; }
+  .sg-t > span { animation: sg-tail var(--sg-time) linear infinite; will-change: transform, opacity; }
+  .sg-fade     { opacity: 0; animation: sg-mirror var(--sg-time) linear infinite; }
+  .sg-copy {
+    opacity: 0; will-change: transform, opacity;
+    animation: sg-flow calc(var(--sg-drift) * var(--sg-copies)) linear infinite;
+    animation-delay: calc(var(--i) * var(--sg-drift) * -1);
+  }
+}
+
+/* One cycle. 0 to 20%: the name rests. 20 to 40%: it closes. 40 to 78%: the mark in the mirror.
+   78 to 98%: it opens. Then the name rests again and the loop starts over without a seam. */
+@keyframes sg-zoom {
+  0%, 20%   { transform: scale(calc(1 / var(--sg-zoom))); animation-timing-function: var(--sg-ease); }
+  40%, 78%  { transform: scale(1); animation-timing-function: var(--sg-ease); }
+  98%, 100% { transform: scale(calc(1 / var(--sg-zoom))); }
+}
+@keyframes sg-word {
+  0%, 23%   { transform: translateX(0); animation-timing-function: var(--sg-ease); }
+  40%, 78%  { transform: translateX(var(--tx)); animation-timing-function: var(--sg-ease); }
+  95%, 100% { transform: translateX(0); }
+}
+/* The words are wiped a little before the letters travel, and come back a little after they part. */
+@keyframes sg-window {
+  0%, 20%   { transform: translateX(0); animation-timing-function: var(--sg-ease); }
+  36%, 82%  { transform: translateX(-100%); animation-timing-function: var(--sg-ease); }
+  98%, 100% { transform: translateX(0); }
+}
+@keyframes sg-tail {   /* the word moves the other way by the same distance, so it stands still */
+  0%, 20%   { transform: translateX(0); opacity: 1; animation-timing-function: var(--sg-ease); }
+  36%, 82%  { transform: translateX(calc(100% + var(--sg-soft))); opacity: 0; animation-timing-function: var(--sg-ease); }
+  98%, 100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes sg-mirror {
+  0%, 34%   { opacity: 0; animation-timing-function: ease-in-out; }
+  50%, 72%  { opacity: 1; animation-timing-function: ease-in-out; }
+  84%, 100% { opacity: 0; }
+}
+/* One copy's whole journey, from the mark to the vanishing point. All copies run the same journey,
+   each one place behind the next, so the row flows on and never starts over in sight. */
+@keyframes sg-flow {
+  0%   { transform: translateZ(0); opacity: 0; }
+  2%   { opacity: 0; }
+  8%   { opacity: var(--sg-echo); }
+  25%  { opacity: calc(var(--sg-echo) * 0.5); }
+  50%  { opacity: calc(var(--sg-echo) * 0.22); }
+  100% { transform: translateZ(calc(var(--sg-step) * var(--sg-copies) * -1)); opacity: 0; }
+}
+
+/* =====================================================================================
+   First screen: logo, signature, headline, countdown, date, one button. Nothing else.
+   ===================================================================================== */
+/* The header lies over the top of the hero, so the mirror can rise to the very top of the page */
+.pre .top { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
+/* The name stands in the signature, so the header keeps only the logo (the name stays for screen readers) */
+.pre .top .brand span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.launch { text-align: center; padding-block: 0 clamp(5.5rem, 15vw, 11rem); }
+.launch .wrap { display: block; }
+.launch .sg { margin-top: 1rem; }
+.launch h1 { font-size: clamp(2.75rem, 8.2vw, 5.5rem); margin-top: clamp(0.5rem, 1.4vw, 0.9rem); }
+@media (min-width: 900px) { .launch h1 br { display: none; } }   /* one line on a wide screen */
+
+/* The countdown: very large light numerals, hairlines between them, tiny labels. No boxes.
+   The numerals come from a font with equal-width figures, so they never shift sideways. */
+.count {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 48rem; margin: clamp(1.25rem, 3.2vw, 2rem) auto 0;
+}
+.unit { position: relative; display: grid; gap: clamp(0.4rem, 1vw, 0.75rem); justify-items: center; padding-inline: 0.25rem; }
+.unit + .unit::before {
+  content: ""; position: absolute; left: 0; top: 14%; height: 52%; width: 1px;
+  background: linear-gradient(180deg, transparent, var(--line-strong), transparent);
+}
+.unit .n {
+  font-family: var(--font-digits); font-weight: var(--digits-weight); color: var(--text);
+  font-size: clamp(2.75rem, min(13.5vw, 14vh), 7.5rem); line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+  min-width: 2ch; white-space: nowrap;
+}
+.unit .l {
+  font-family: var(--font-head); font-weight: 500; text-transform: uppercase;
+  font-size: clamp(0.6875rem, 1.6vw, 0.8125rem); line-height: 1.2;
+  letter-spacing: 0.14em; margin-right: -0.14em;   /* the last letter's spacing would push the word off centre */
+  color: var(--text-quiet); white-space: nowrap;
+}
+@media (min-width: 560px) { .unit .l { letter-spacing: 0.26em; margin-right: -0.26em; } }
+
+.live {
+  font-family: var(--font-head); font-weight: 700; color: var(--text);
+  font-size: clamp(2.4rem, 9vw, 5rem); line-height: 1.1;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  text-shadow: var(--sig-glow);
+}
+
+.when { margin-top: clamp(1rem, 2.4vw, 1.4rem); font-size: clamp(1rem, 0.6vw + 0.9rem, 1.15rem); line-height: 1.45; color: var(--text-soft); text-wrap: balance; }
+.when strong { color: var(--text); font-weight: 600; white-space: nowrap; }
+/* After the launch moment the script hides the countdown and shows "We are live."; the date line goes too. */
+.count[hidden] ~ .when { display: none; }
+
+.launch .go { margin-top: clamp(1.25rem, 2.6vw, 1.6rem); }
+.launch .go .button { min-height: 56px; }
+.no-limit { margin-top: 0.9rem; font-size: 1rem; line-height: 1.5; color: var(--text-soft); text-wrap: balance; }
+.terms-line { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-quiet); text-wrap: balance; }
+.launch .terms-line { margin: 0.35rem auto 0; max-width: 36rem; }
+
+/* The main button breathes: a soft glow that slowly comes and goes. Only its opacity moves. */
+.go .button { position: relative; }
+.go .button::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 36px 4px var(--green-glow), 0 0 90px 14px var(--green-glow);
+  opacity: 0.35;
+}
+.go .button[aria-disabled="true"]::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .go .button::after { animation: glow 4.8s ease-in-out infinite alternate; }
+}
+@keyframes glow { from { opacity: 0.15; } to { opacity: 1; } }
+
+/* =====================================================================================
+   Below the first screen: short.
+   ===================================================================================== */
+.pre section { padding-block: clamp(2.25rem, 6vw, 4.5rem); }
+.launch + section { padding-top: clamp(1.5rem, 5vw, 4rem); }
+.pre footer { padding-block: 2.5rem 3rem; }
+.pre section h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+
+/* Sections fade up once as they come on screen (assets/js/reveal.js adds the classes).
+   Without the script, or with less motion asked for, they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-on .rise { opacity: 0; transform: translateY(1.5rem); }
+  .rise-on .rise.in { opacity: 1; transform: none; transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+/* Cards */
+.offers, .duo { display: grid; gap: var(--gap); max-width: 56rem; margin-inline: auto; }
+.offers { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
+.offer, .mini {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  padding: clamp(1.5rem, 3.4vw, 2.25rem);
+  background: var(--space-raised); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.offer.feature { border-color: var(--green-tint); background: linear-gradient(180deg, var(--green-panel), var(--space-raised) 60%); }
+@media (max-width: 699px) { .offer + .offer { margin-top: 1rem; } }   /* room for the tag on the edge */
+@media (min-width: 700px) {
+  .offers, .duo { grid-template-columns: 1fr 1fr; row-gap: 0; }
+  /* where the browser can, the two cards share their rows, so prices, buttons and small print line up */
+  @supports (grid-template-rows: subgrid) {
+    .offer, .mini { display: grid; grid-template-rows: subgrid; justify-items: start; align-content: start; }
+    .offer { grid-row: span 6; }
+    .mini { grid-row: span 4; }
+  }
+}
+
+/* The two offers */
+.offer-name { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-tint); }
+.offer-price { margin-top: 0.9rem; font-family: var(--font-head); font-weight: 600; font-size: 1.3rem; line-height: 1.1; color: var(--text); }
+.offer-price .price { font-size: clamp(2.6rem, 6vw, 3.25rem); font-weight: 700; margin-right: 0.12em; }
+.offer-sub { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+.offer-get { margin-top: 0.9rem; font-size: 1rem; line-height: 1.5; color: var(--text); }
+.offer-button { margin-top: 1.4rem; width: 100%; min-height: 56px; }
+/* "Half price until launch" sits on the top edge of its card */
+.offer .badge.deal {
+  position: absolute; top: 0; right: clamp(1.25rem, 3vw, 2rem); transform: translateY(-50%);
+  margin: 0; white-space: nowrap; font-size: 0.75rem;
+  background: var(--button-bg); border-color: var(--button-bg); color: var(--button-text);
+  box-shadow: 0 0 32px var(--green-glow);
+}
+
+/* Share your code / Give a year */
+.mini h2 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
+.mini-body, .mini-foot { width: 100%; }
+.mini-big span { display: block; }
+.mini-big { margin-top: 0.9rem; font-family: var(--font-head); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.1rem); line-height: 1.15; color: var(--text); }
+.mini-line { margin-top: 0.6rem; font-size: 1rem; line-height: 1.5; }
+.mini .button { margin-top: 1.4rem; min-height: 56px; width: 100%; }
+.mini-foot .terms-line { margin-top: 0.9rem; }
+.mini-foot .terms-line + .terms-line { margin-top: 0.35rem; }
+
+/* The sample reel */
+#see figure { display: grid; justify-items: center; }
+#see .phone { width: min(250px, 56vw); padding: 8px; border-radius: 38px; }
+#see .phone video { border-radius: 30px; }
