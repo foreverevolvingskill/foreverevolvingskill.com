@@ -282,24 +282,38 @@
 
 /* The sample reel */
 #see figure { display: grid; justify-items: center; }
-/* The phone around the reel: a thin, even bezel, large corner radius and a pill-shaped camera
-   cut-out, in the manner of a current iPhone. Drawn here in CSS; no maker's logo or product image. */
+/* The phone around the reel, in the proportions of a current iPhone Pro: a screen of 9 to 19.5,
+   a thin even bezel (about 2.5% of the body's width), outer corners of about 15% of the width,
+   the pill-shaped camera cut-out near the top and the home bar at the bottom.
+   Drawn here in CSS; no maker's logo or product image. The reel is 9 to 16, so it plays
+   across the full width of the screen with black above and below, as a video does on that phone. */
 #see .phone {
-  position: relative; width: min(264px, 60vw); padding: 7px; border-radius: 46px;
+  --phone-w: min(270px, 62vw);
+  position: relative; width: var(--phone-w);
+  padding: calc(var(--phone-w) * 0.026);
+  border-radius: calc(var(--phone-w) * 0.155);
   background: var(--space-raised);
   border: 1px solid var(--line-strong);
   box-shadow: inset 0 0 0 2px var(--space-product), 0 0 90px var(--green-glow);
 }
-#see .phone video { border-radius: 39px; }
+#see .phone video {
+  aspect-ratio: 9 / 19.5; object-fit: contain; background: var(--space-product);
+  border-radius: calc(var(--phone-w) * 0.129);
+}
 #see .phone::before {
   content: ""; position: absolute; z-index: 2; pointer-events: none;
-  top: 17px; left: 50%; transform: translateX(-50%);
-  width: 31%; height: 21px; border-radius: 999px;
+  top: calc(var(--phone-w) * 0.062); left: 50%; transform: translateX(-50%);
+  width: calc(var(--phone-w) * 0.31); height: calc(var(--phone-w) * 0.09); border-radius: 999px;
   background: var(--space-product);
+  box-shadow: 0 0 0 1px var(--line);
 }
-/* Side buttons, as thin slivers on the frame's edges */
 #see .phone::after {
-  content: ""; position: absolute; pointer-events: none;
-  right: -3px; top: 27%; width: 3px; height: 13%; border-radius: 0 2px 2px 0;
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  bottom: calc(var(--phone-w) * 0.05); left: 50%; transform: translateX(-50%);
+  width: calc(var(--phone-w) * 0.35); height: 4px; border-radius: 999px;
   background: var(--line-strong);
 }
+
+/* Phone polish: headings and short centred lines break into even lines, never leaving one word alone. */
+.pre h1, .pre h2, .pre h3, .pre .launch p, .pre .center, .pre figcaption { text-wrap: balance; }
+.nb { display: inline-block; white-space: nowrap; }
