@@ -1,0 +1,77 @@
+/* The legal pages only. Loaded after site.css and taste.css and built on their variables: no colour of its own. */
+.legal .wrap, .legal.inf .top .wrap, .legal.inf footer .wrap { width: min(100% - 2.5rem, 46rem); }
+.legal .top { position: static; }
+.legal main { padding-block: 0.5rem clamp(3rem, 8vw, 5rem); }
+.legal h1 { font-size: var(--t-hero); letter-spacing: -0.02em; margin-top: clamp(1.5rem, 5vw, 2.75rem); }
+.legal .summary { margin-top: 1rem; font-size: var(--t-h3); line-height: 1.35; color: var(--text); font-family: var(--font-head); font-weight: 500; text-wrap: balance; }
+.legal .card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* the row of the five pages */
+.pages ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.pages a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-soft); text-decoration: none; }
+.pages a:hover { color: var(--text); text-decoration: underline; }
+.pages [aria-current] { color: var(--c-teal); font-weight: 600; }
+
+.draft-note { margin-top: 1.5rem; font-size: var(--t-small); line-height: 1.5; color: var(--text-quiet); }
+
+/* running text */
+.text { margin-top: 1.5rem; }
+.legal main h2 { font-size: var(--t-h3); line-height: 1.2; margin: 2.75rem 0 0.8rem; scroll-margin-top: 1.5rem; }
+.text > h2:first-child { margin-top: 2.25rem; }
+.legal h3 { font-size: var(--t-lead); margin: 1.9rem 0 0.6rem; }
+.text p, .text li, .short li, .short p { overflow-wrap: break-word; text-wrap: pretty; }
+.text ul, .text ol, .short ul { margin: 0.9rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; }
+.text li::marker { color: var(--c-teal); }
+.text ul + p, .text ol + p, .text .box + p { margin-top: 1em; }
+.legal main strong { color: var(--text); font-weight: 600; }
+.updated { margin-top: 2.75rem !important; font-size: var(--t-small); color: var(--text-quiet); }
+
+/* a gap: something still open */
+.gap {
+  padding: 0.05em 0.4em; border: 1px dashed var(--c-teal); border-radius: 6px; color: var(--text);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; overflow-wrap: anywhere;
+}
+.gap em { font-style: normal; font-size: var(--t-small); color: var(--c-teal); }
+
+.legal.inf section.short, .box { padding: clamp(1.1rem, 3.5vw, 1.75rem); }
+.short { margin-top: 2rem; border-color: var(--green-tint); }
+.legal main .short h2 { margin: 0; }
+.short p { margin-top: 1rem; font-size: var(--t-small); line-height: 1.5; }
+.box { margin-top: 1rem; }
+.blank { display: inline-block; width: min(16rem, 45vw); border-bottom: 1px solid var(--line-strong); }
+
+/* all sections, folded */
+.toc { margin-top: 1.75rem; }
+.toc ol { margin: 0; padding-left: 1.9rem; }
+.toc li a { display: inline-block; padding-block: 0.45rem; }
+
+/* the four dates */
+.when-row { margin-top: 2rem; }
+.legal .when-row figcaption { margin: 0 0 1rem; text-align: left; font-size: var(--t-small); color: var(--text-quiet); }
+.text .when-row ol { list-style: none; margin: 0; padding: 0; gap: 0; }
+.when-row li { position: relative; padding: 0 0 1.4rem 1.75rem; border-left: 2px solid var(--line-strong); margin-left: 6px; line-height: 1.45; }
+.when-row li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.when-row li::before { content: ""; position: absolute; left: -8px; top: 0.3em; width: 14px; height: 14px; border-radius: 50%; background: var(--c-teal); }
+.when-row li strong { display: block; font-family: var(--font-head); font-size: var(--t-lead); line-height: 1.25; }
+@media (min-width: 700px) {
+  .text .when-row ol { grid-template-columns: repeat(4, 1fr); }
+  .when-row li, .when-row li:last-child { margin: 0; padding: 1.6rem 1rem 0 0; border-left: 0; border-top: 2px solid var(--line-strong); }
+  .when-row li:last-child { padding-right: 0; border-top-color: transparent; }
+  .when-row li::before { left: 0; top: -8px; }
+  .when-row li strong { font-size: var(--t-body); }
+}
+
+/* the first page: five links */
+.hub { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.hub a { display: grid; gap: 0.25rem; padding: 1.1rem 1.35rem; text-decoration: none; color: var(--text-soft); }
+.hub a:hover { border-color: var(--green-tint); color: var(--text); }
+.hub strong { font-family: var(--font-head); font-size: var(--t-lead); }
+
+.legal footer .small { max-width: none; }
+
+/* on paper: the withdrawal form can be printed */
+@media print {
+  .sky, .top, .pages, footer, .skip, .draft-note, .toc { display: none !important; }
+  body.inf, .legal main *, .legal h1, .legal h2 { color: #000 !important; background: none !important; text-shadow: none !important; }
+  body.inf { background: #fff !important; }
+}

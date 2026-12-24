@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro-hold">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forever Evolving Skill. Launching January 7.</title>
-<meta name="description" content="Talk. Get a reel. Forever Evolving Skill launches on January 7, 2027 at 11:47 a.m. New York time. Pre-order now and get it on January 1.">
+<meta name="description" content="Talk. Get a reel. Forever Evolving Skill launches on January 7, 2027 at 11:47 a.m. New York time. Get the free skill by email today.">
 <meta name="theme-color" content="#04060B">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://foreverevolvingskill.com/">
@@ -12,26 +12,42 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://foreverevolvingskill.com/">
 <meta property="og:title" content="Forever Evolving Skill. Launching January 7.">
-<meta property="og:description" content="Talk. Get a reel. Launching January 7, 2027 at 11:47 a.m. New York time. Pre-order now and get it on January 1.">
-<meta property="og:image" content="https://foreverevolvingskill.com/assets/img/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Talk. Get a reel. Forever Evolving Skill, with a sketchboard of four numbered frames.">
+<meta property="og:description" content="Talk. Get a reel. Launching January 7, 2027 at 11:47 a.m. New York time. Get the free skill by email today.">
+<meta property="og:image" content="https://foreverevolvingskill.com/assets/img/fes_og_1200x630_v2_eye.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Talk. Get a reel. An eye above an infinity sign. Forever Evolving Skill, foreverevolvingskill.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://foreverevolvingskill.com/assets/img/social-preview.png">
+<meta name="twitter:image" content="https://foreverevolvingskill.com/assets/img/fes_og_1200x630_v2_eye.png">
 
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Fraunces/fraunces-headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Outfit/outfit-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter/inter-digits-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/js/countdown.js" as="script">
+<link rel="preload" as="image" href="assets/img/taste/loop-wide.jpg" media="(prefers-reduced-motion: reduce) and (not (max-aspect-ratio: 1/1))">
+<link rel="preload" as="image" href="assets/img/taste/loop-tall.jpg" media="(prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/countdown.css">
+<link rel="stylesheet" href="assets/css/taste.css">
+<link rel="modulepreload" href="assets/js/taste/palette.js">
+<link rel="modulepreload" href="assets/js/taste/engine.js">
+<link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
+<link rel="modulepreload" href="assets/js/taste/scene-infinity.js">
+<noscript><style>
+.first-stage::before { opacity: 1 !important; animation: none !important; }
+.intro-hold [data-intro] > *, .intro-hold .vision { animation: none !important; }
+.inf .sky { opacity: 0.55; }
+#count { display: none !important; }
+</style></noscript>
 </head>
-<body class="pre">
+<body class="inf">
 <div class="sky" aria-hidden="true"></div>
+<canvas id="space" class="space" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to the main part</a>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./">
@@ -40,171 +56,336 @@
     </a>
   </div>
 </header>
-
 <main id="main">
-
-  <div class="hero launch">
-
-    <!-- The signature. It breathes forever: the full name closes into the three-letter mark F E S,
-         the mark stands inside an endless mirror, then it opens back into the name.
-         Pure CSS (assets/css/countdown.css, block "Signature loop").
-         The mark is the three first letters below. The twelve empty copies make the mirror;
-         their letters are written once, in the first lines of that CSS block. -->
-    <div class="sg" role="img" aria-label="Forever Evolving Skill">
-      <div class="sg-fade" aria-hidden="true">
-        <div class="sg-tunnel">
-        <span class="sg-copy" style="--i:0"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:1"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:2"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:3"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:4"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:5"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:6"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:7"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:8"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:9"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:10"><i></i><i></i><i></i></span>
-        <span class="sg-copy" style="--i:11"><i></i><i></i><i></i></span>
+  <section class="first" data-stop aria-labelledby="hero-h">
+    <div class="vision">
+      <div class="vision-eye">
+        <svg class="eye-base" viewBox="36 128 290 180" focusable="false">
+          <defs>
+            <linearGradient id="fes-core" gradientUnits="userSpaceOnUse" x1="0" y1="198" x2="0" y2="146"><stop offset="0" stop-color="#58C79C"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+            <linearGradient id="fes-blend" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="142"><stop offset="0" stop-color="#58C79C"/><stop offset="0.55" stop-color="#A9E2CC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+            <radialGradient id="fes-core-glow"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.4" stop-color="#CFEFE4" stop-opacity="0.4"/><stop offset="1" stop-color="#58C79C" stop-opacity="0"/></radialGradient>
+            <clipPath id="eye-in"><path d="M173 288 Q181 304 189 288 C 200 262, 232 240, 274 238 C 300 237, 316 226, 304 210 C 270 164, 224 142, 181 142 C 138 142, 92 164, 58 210 C 46 226, 62 237, 88 238 C 130 240, 162 262, 173 288 Z"/></clipPath>
+          </defs>
+          <image class="glow" aria-hidden="true" href="assets/img/taste/eye-glow.webp" x="-34" y="14" width="430" height="364"/>
+          <path class="core" clip-path="url(#eye-in)" d="M151 130 L151 152 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 152 L211 130 Z"/>
+          <path class="core-line" d="M151 146 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 146"/>
+          <path class="body" d="M173 288 Q181 304 189 288 C 200 262, 232 240, 274 238 C 300 237, 316 226, 304 210 C 270 164, 224 142, 181 142 C 138 142, 92 164, 58 210 C 46 226, 62 237, 88 238 C 130 240, 162 262, 173 288 Z"/>
+        </svg>
+        <svg class="eye-hot" aria-hidden="true" viewBox="36 128 290 180" focusable="false">
+          <image class="glow" href="assets/img/taste/eye-glow-hot.webp" x="-34" y="14" width="430" height="364"/>
+          <ellipse class="core-glow" cx="181" cy="170" rx="62" ry="54"/>
+          <path class="core" clip-path="url(#eye-in)" d="M151 130 L151 152 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 152 L211 130 Z"/>
+          <path class="core-line" d="M151 146 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 146"/>
+          <path class="body" d="M173 288 Q181 304 189 288 C 200 262, 232 240, 274 238 C 300 237, 316 226, 304 210 C 270 164, 224 142, 181 142 C 138 142, 92 164, 58 210 C 46 226, 62 237, 88 238 C 130 240, 162 262, 173 288 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="first-stage" id="stage" aria-hidden="true"></div>
+    <div class="first-copy">
+      <div class="wrap" data-intro>
+        <p class="eyebrow fes-open" aria-hidden="true"><span class="line"><span class="w"><span class="l"><span class="gr">&Phi;</span><span class="en">F</span></span><span class="r"><span>orever</span></span></span> <span class="w"><span class="l"><span class="gr">&Epsilon;</span><span class="en">E</span></span><span class="r"><span>volving</span></span></span> <span class="w"><span class="l"><span class="gr">&Sigma;</span><span class="en">S</span></span><span class="r"><span>kill</span></span></span><span class="evo"><span class="evo-go"><span class="evo-hop"><svg viewBox="0 0 32 32"><path class="ft" d="M12 14 C12 22 14 26 16 26 C18 26 20 22 20 14 Z"/></svg><svg viewBox="0 0 32 32"><path class="w" d="M3 20 Q16 4 29 20"/><path class="ft" d="M12 12.5 C12 20 14 24 16 24 C18 24 20 20 20 12.5 Z"/></svg><svg viewBox="0 0 32 32"><path class="w" d="M3 17 Q16 1 29 17"/><path class="ft" d="M12 9.5 C12 17 14 21 16 21 C18 21 20 17 20 9.5 Z"/><path d="M11 19 l-2 9 h-3 M21 19 l2 9 h3"/></svg><svg viewBox="0 0 32 32"><path class="w" d="M3 17 Q16 1 29 17"/><path class="ft" d="M12 9.5 C12 17 14 21 16 21 C18 21 20 17 20 9.5 Z"/><path d="M11 19 l-2 9 h-3 M21 19 l2 9 h3 M4 16 l-3 -5 M28 16 l3 -5"/></svg><svg viewBox="0 0 32 32"><path class="w" d="M5 20 Q16 6 27 20"/><path class="ft" d="M12.5 13 C12.5 19 14.5 22.5 16 22.5 C17.5 22.5 19.5 19 19.5 13 Z"/><path class="w" d="M6 18 Q-2 8 2 2 Q5 9 10 13"/><path class="w" d="M26 18 Q34 8 30 2 Q27 9 22 13"/></svg><svg class="evo-wing" viewBox="0 0 32 32"><path class="w" d="M5 20 Q16 6 27 20"/><path class="ft" d="M12.5 13 C12.5 19 14.5 22.5 16 22.5 C17.5 22.5 19.5 19 19.5 13 Z"/><path class="w" d="M6 18 Q-2 8 2 2 Q5 9 10 13"/><path class="w" d="M26 18 Q34 8 30 2 Q27 9 22 13"/></svg></span></span></span></span></p>
+        <h1 id="hero-h" aria-label="Talk. Get a reel."><span class="s1">Talk<span class="stop">.</span><span class="waves" aria-hidden="true"><svg viewBox="0 -500 1000 1000" focusable="false"><path class="w1" d="M108.9 -167.7A200 200 0 0 1 194.9 45"/><path class="w2" d="M196.1 -301.9A360 360 0 0 1 350.8 81"/></svg></span></span> <span class="s2">Get a reel.</span></h1>
+        <div class="launch">
+          <div class="count" id="count" role="timer" aria-label="Time left until launch">
+            <span class="unit"><span class="n" id="cd-d">--</span> <span class="l">days</span></span>
+            <span class="unit"><span class="n" id="cd-h">--</span> <span class="l">hours</span></span>
+            <span class="unit"><span class="n" id="cd-m">--</span> <span class="l">min<span class="long">utes</span></span></span>
+            <span class="unit"><span class="n" id="cd-s">--</span> <span class="l">sec<span class="long">onds</span></span></span>
+          </div>
+          <p class="live" id="live" hidden>We are live.</p>
+          <p class="when">Launching <strong>January 7, 2027</strong> at <strong>11:47 a.m. New York time</strong></p>
+        </div>
+        <div class="go">
+          <a class="button" data-checkout="monthly" href="#preorder">Pre-order · $1</a>
+          <a class="button pre-soon" href="#preorder">Pre-order · $1</a>
+          <a class="button" href="#see">Watch the samples</a>
+          <div class="free-skill">
+            <button type="button" class="free-open" aria-expanded="false">Free skill by email</button>
+            <form class="free-form" hidden novalidate>
+              <label class="visually-hidden" for="free-name-1">Your first name</label>
+              <input id="free-name-1" class="free-name" type="text" name="first_name" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Your name" required>
+              <label class="visually-hidden" for="free-email-1">Your email address</label>
+              <input id="free-email-1" class="free-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+              <label class="free-news" for="free-news-1">
+                <input id="free-news-1" class="free-news-box" type="checkbox" name="news">
+                <span>Send me FES news too. You can see if I open the emails and click the links.</span>
+              </label>
+              <button type="submit" class="button">Send it to me</button>
+              <p class="free-note" role="status">Confirm your email and the free skill is yours.</p>
+              <p class="free-note free-info">The skill is yours with or without the box. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+            </form>
+          </div>
+          <p class="soon-line">Pre-orders open soon.</p>
+          <p class="terms-line">$1 today. Then $19.99 every month from <span class="day">February 1, 2027,</span> until you cancel. <span class="sentence">Cancel online any time.</span></p>
         </div>
       </div>
-      <div class="sg-line" aria-hidden="true">
-        <span class="sg-name">
-          <span class="sg-w"><b class="sg-l">F</b><span class="sg-t"><span>orever</span></span></span>
-          <span class="sg-w"><b class="sg-l">E</b><span class="sg-t"><span>volving</span></span></span>
-          <span class="sg-w"><b class="sg-l">S</b><span class="sg-t"><span>kill</span></span></span>
-        </span>
-      </div>
     </div>
-
-    <div class="wrap">
-      <h1>Talk. <br>Get a reel.</h1>
-
-      <!-- The countdown. The launch moment is set in ONE place: assets/js/countdown.js -->
-      <div class="count" id="count" role="timer" aria-label="Time left until launch">
-        <div class="unit"><span class="n" id="cd-d">--</span><span class="l">days</span></div>
-        <div class="unit"><span class="n" id="cd-h">--</span><span class="l">hours</span></div>
-        <div class="unit"><span class="n" id="cd-m">--</span><span class="l">minutes</span></div>
-        <div class="unit"><span class="n" id="cd-s">--</span><span class="l">seconds</span></div>
+  </section>
+  <section id="see" class="band" data-stop aria-labelledby="see-h">
+    <div class="wrap see">
+      <div class="see-words rise">
+        <h2 id="see-h">One idea in. <br>A reel out.</h2>
+        <ol class="steps-line">
+          <li>Say one idea.</li>
+          <li>See it as numbered frames.</li>
+          <li>Tell them as a story.</li>
+          <li>Your computer makes the reel.</li>
+        </ol>
       </div>
-      <p class="live" id="live" hidden>We are live.</p>
-
-      <p class="when">Launching <strong>January 7, 2027</strong> at <strong>11:47 a.m. New York time</strong></p>
-
-      <!-- The one button. Its address is CHECKOUT.monthly in assets/js/countdown.js.
-           While that is empty it reads "Opens soon" and cannot be clicked. -->
-      <p class="go"><a class="button" data-checkout="monthly" href="#preorder">One month, $1</a></p>
-      <!-- data-todo="reel-time": a measured "about N minutes per reel" can be added to this line later -->
-      <p class="no-limit" data-todo="reel-time">No limit from us on reels. We never charge per video. Your own Claude plan's limits still apply.</p>
-      <p class="terms-line">$1 today. Then $19.99 every month from February 1, 2027, until you cancel. Cancel online any time.</p>
+      <figure class="rise" style="--d: 1">
+        <div class="phone" id="phone">
+          <video id="reel" muted loop playsinline controls preload="none"
+                 poster="assets/img/showreel-poster.jpg" width="720" height="1280"
+                 aria-label="A short film in vertical format: one idea is said, it becomes numbered frames, then scenes follow from five sample reels made with the skill, for a burger place, a travel agency, a florist, a musician and a taxi service.">
+            <source src="assets/video/showreel.mp4" type="video/mp4">
+            <a href="assets/video/showreel.mp4">Watch the sample reel</a>
+          </video>
+          <span class="phone-glass" aria-hidden="true"></span>
+          <span class="phone-cut" aria-hidden="true"></span>
+          <span class="phone-bar" aria-hidden="true"></span>
+          <button type="button" class="reel-toggle" aria-label="Pause the reel" hidden><span aria-hidden="true"></span></button>
+        </div>
+        <figcaption>Scenes from five sample reels made with the skill.</figcaption>
+      </figure>
     </div>
-    <div class="horizon" aria-hidden="true"></div>
-  </div>
-
-  <!-- The two offers. Checkout addresses: CHECKOUT.monthly and CHECKOUT.yearly in assets/js/countdown.js. -->
-  <section id="preorder" class="rise" aria-labelledby="pre-h">
+  </section>
+  <section id="looks" class="band" aria-labelledby="looks-h">
     <div class="wrap">
-      <h2 id="pre-h" class="center"><span class="nb">Pre-order.</span> <span class="nb">Get it January 1.</span></h2>
+      <h2 id="looks-h" class="center rise">Three looks.</h2>
+      <ul class="looks-row">
+        <li class="rise">
+          <figure>
+            <img src="assets/img/looks/look-lines.jpg" width="540" height="570" loading="lazy"
+                 alt="A still from a reel: a hammer over a block, drawn in glowing white lines on black, with the caption Built by hand.">
+            <figcaption><strong>Glowing lines.</strong> Free and premium.</figcaption>
+          </figure>
+        </li>
+        <li class="rise" style="--d: 1">
+          <figure>
+            <img src="assets/img/looks/look-solid-3d.jpg" width="540" height="570" loading="lazy"
+                 alt="A still from a reel: a solid 3D burger on a plate, with the caption Smash burgers.">
+            <figcaption><strong>Solid 3D.</strong> Premium.</figcaption>
+          </figure>
+        </li>
+        <li class="rise" style="--d: 2">
+          <figure>
+            <img src="assets/img/looks/look-flat-2d.jpg" width="540" height="570" loading="lazy"
+                 alt="A still from a reel: a flat white flower in a pot on a pink circle, with the caption Fresh flowers.">
+            <figcaption><strong>Flat 2D.</strong> Premium.</figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="note center rise" style="--d: 3">Stills from three reels made with the skill.</p>
+    </div>
+  </section>
+  <section id="showcase" class="fes-show" aria-labelledby="show-h">
+    <div class="fs-wrap">
+      <span class="fs-eyebrow">MADE WITH FES</span>
+      <h2 id="show-h">One sentence in.<br><em>A reel out.</em></h2>
+      <p class="fs-lead">Every reel here started as one spoken idea. Nothing was edited by hand.</p>
+      <div class="fs-hero">
+        <div class="fs-ring"><div class="fs-screen fs-tile" id="fs-hero-tile"><span class="fs-sound">Tap for sound</span></div></div>
+      </div>
+      <span class="fs-hero-cta">Every reel in it started as one spoken sentence ·&nbsp;17&nbsp;s</span>
+      <div class="fs-compare-head">
+        <h3>Free vs <em>Premium</em></h3>
+        <p>Same idea. See the difference.</p>
+      </div>
+      <div class="fs-tabs" id="fs-tabs"></div>
+      <div id="fs-niches"></div>
+      <a class="fs-go" href="#preorder">Pre-order premium</a>
+    </div>
+  </section>
+  <section id="preorder" class="band" data-stop aria-labelledby="pre-h">
+    <div class="wrap">
+      <h2 id="pre-h" class="center rise"><span class="nb">Pre-order.</span> <span class="nb">Get it January 1.</span></h2>
       <div class="offers">
-        <article class="offer feature" aria-labelledby="offer-month-h">
-          <h3 id="offer-month-h" class="offer-name">Monthly</h3>
+        <article class="offer feature card rise" style="--d: 1" aria-labelledby="offer-month-h">
+          <div class="offer-head"><h3 id="offer-month-h" class="offer-name">Monthly</h3></div>
           <p class="offer-price"><span class="price">$1</span> first month</p>
           <p class="offer-sub">Then $19.99 a month. Cancel any time.</p>
-          <p class="offer-get">Your brand on every reel. Yours on January 1.</p>
+          <p class="offer-get"><span class="sentence">Your brand on every reel.</span> <span class="sentence">Yours on <span class="day">January 1.</span></span></p>
           <a class="button offer-button" data-checkout="monthly" href="#preorder">One month, $1</a>
-          <p class="terms-line">$1 today. Then $19.99 every month from February 1, 2027, until you cancel. Cancel online any time.</p>
+          <p class="terms-line">$1 today. Then $19.99 every month from <span class="day">February 1, 2027,</span> until you cancel. <span class="sentence">Cancel online any time.</span></p>
         </article>
-
-        <article class="offer" aria-labelledby="offer-year-h">
-          <span class="badge deal">Pre-order only</span>
-          <h3 id="offer-year-h" class="offer-name">12 months</h3>
+        <article class="offer card rise" style="--d: 2" aria-labelledby="offer-year-h">
+          <div class="offer-head"><h3 id="offer-year-h" class="offer-name">12 months</h3> <p class="offer-note">Pre-order only</p></div>
           <p class="offer-price"><span class="price">$120</span> for a year</p>
           <p class="offer-sub">One payment for 12 months. That is $10 a month, half the monthly plan's $19.99.</p>
-          <p class="offer-get">Everything in monthly. No automatic renewal.</p>
+          <p class="offer-get"><span class="sentence">Everything in monthly.</span> <span class="sentence">No automatic renewal.</span></p>
           <a class="button offer-button" data-checkout="yearly" href="#preorder">Pre-order for $120</a>
           <p class="terms-line">$120 today, once. Nothing more is charged. This offer ends at launch.</p>
         </article>
       </div>
-      <p class="fine center">Prices in US dollars. Tax is added at checkout where it applies. You also need a paid Claude plan with Claude Code, and Node.js. Built and tested on Windows 11; not yet tested on a Mac. A free edition comes out at launch.</p>
+      <p class="fine center rise" style="--d: 3">Prices in US dollars. No VAT is added. You also need a paid Claude plan with Claude Code, and Node.js. Works on Windows and Mac. We cannot sell to the United Kingdom yet. The free edition is yours by email.</p>
+      <p class="fine center rise" style="--d: 3">No limit from us on reels. We never charge per video. Your own Claude plan's limits still apply.</p>
     </div>
   </section>
-
-  <!-- One row: refer, and give. -->
-  <section id="more" class="rise" aria-label="Share it or give it">
+  <section id="more" class="band" data-stop aria-label="Share it or give it">
     <div class="wrap">
       <div class="duo">
-        <!-- Refer and earn. The sign-up address is REFERRAL in assets/js/countdown.js. -->
-        <article class="mini" id="refer" aria-labelledby="refer-h">
-          <h2 id="refer-h">Share your code.</h2>
+        <article class="mini card rise" id="refer" aria-labelledby="refer-h">
+          <h2 id="refer-h">Share your link.</h2>
           <div class="mini-body">
-            <p class="mini-big"><span>They get 25% off.</span> <span>You earn 30%.</span></p>
-            <!-- REFERRAL DURATION, the only place on this page. The owner is still deciding the number of
-                 months, so the line is hidden. Set the number, then delete the word hidden. -->
-            <p class="mini-line">25% off their first two payments: $0.75, then $14.99. You earn 30% of what they pay for 6 months.</p>
+            <p class="mini-big"><span>They pay less.</span> <span>You earn 30%.</span></p>
+            <p class="mini-line">They pay $1, then $14.99, for their first two months. You earn 30% of what they pay for their first 6 payments. They type nothing at checkout.</p>
           </div>
-          <a class="button" data-referral href="#refer">Get your code</a>
+          <a class="button" data-referral href="#refer">Get your link</a>
           <div class="mini-foot">
-            <p class="terms-line">Monthly plan only. You earn only on buyers who use your own code. No fee to join. Paid by PayPal or bank transfer.</p>
-            <p class="terms-line">When you post your code, say clearly that you are paid. For example: "Ad: I earn money if you use my code."</p>
+            <p class="terms-line">Monthly plan only. You earn only on buyers who come through your own link. No fee to join. Paid by PayPal or bank transfer.</p>
+            <p class="terms-line">When you post your link, say clearly that you are paid, for example "Ad: I earn money if you buy through my link."</p>
           </div>
         </article>
-
-        <!-- Give a year. The checkout address is CHECKOUT.gift in assets/js/countdown.js. -->
-        <article class="mini" id="gift" aria-labelledby="gift-h">
+        <article class="mini card rise" style="--d: 1" id="gift" aria-labelledby="gift-h">
           <h2 id="gift-h">Give a year.</h2>
           <div class="mini-body">
-            <!-- GIFT PRICE: change it on the next line. It is the only place on this page. -->
             <p class="mini-big">$100</p>
             <p class="mini-line">12 months of premium for someone you choose.</p>
           </div>
           <a class="button" data-checkout="gift" href="#gift">Give a year</a>
           <div class="mini-foot">
-            <p class="terms-line">One payment. Never renews. They get it by email on January 1, 2027, or straight away after that. They need their own paid Claude plan.</p>
+            <p class="terms-line">One payment. Never renews. They get it by email on <span class="day">January 1, 2027,</span> or straight away after that. They need their own paid Claude plan.</p>
           </div>
         </article>
       </div>
     </div>
   </section>
-
-  <!-- Proof: a real reel -->
-  <section id="see" class="rise" aria-labelledby="see-h">
-    <div class="wrap">
-      <h2 id="see-h" class="unseen">A sample reel</h2>
-      <figure>
-        <div class="phone">
-          <video id="reel" muted loop playsinline controls preload="metadata"
-                 poster="assets/img/barbershop-reel-poster.jpg" width="720" height="1280"
-                 aria-label="A real reel made with the skill: glowing white line drawings of scissors, an armchair, a hammer and a shop, each with a short caption.">
-            <source src="assets/video/barbershop-reel.mp4" type="video/mp4">
-            <a href="assets/video/barbershop-reel.mp4">Watch the sample reel</a>
-          </video>
+  <section id="need" class="band" aria-labelledby="need-h">
+    <div class="wrap split">
+      <h2 id="need-h" class="rise">What you need.</h2>
+      <ul class="need-list card rise" style="--d: 1">
+        <li>A paid Claude plan with Claude Code.</li>
+        <li>Node.js.</li>
+        <li>Works on Windows and Mac.</li>
+      </ul>
+      <div class="os-choice card rise" style="--d: 2" role="group" aria-labelledby="os-h">
+        <h3 class="os-label" id="os-h">Windows or Mac.</h3>
+        <p class="os-big">One download.</p>
+        <p class="os-line">The same file for both. Four steps once you have it.</p>
+        <div class="os-tabs" role="tablist" aria-label="Your computer" hidden>
+          <button type="button" class="os-tab" role="tab" id="os-tab-windows" data-os="windows" aria-controls="os-panel-windows" aria-selected="true">Windows</button>
+          <button type="button" class="os-tab" role="tab" id="os-tab-mac" data-os="mac" aria-controls="os-panel-mac" aria-selected="false" tabindex="-1">Mac</button>
         </div>
-        <figcaption>A real reel made with the skill. Nine seconds.</figcaption>
-      </figure>
+        <div class="os-panels">
+          <div class="os-panel" id="os-panel-windows">
+            <h4 class="os-h">On Windows</h4>
+            <ol class="os-steps" role="list">
+              <li>Install Node.js from nodejs.org. Take the file that ends in x64.msi.</li>
+              <li>Quit Claude. Open it again from the Start menu.</li>
+              <li>In Claude: Plugins, Add, Upload plugin. Choose the zip.</li>
+              <li>Open a new empty folder. Say: <strong class="os-say">"set up the forever evolving skill"</strong></li>
+            </ol>
+            <p class="os-note">Leave the zip as it is. Do not unzip it.</p>
+          </div>
+          <div class="os-panel" id="os-panel-mac">
+            <h4 class="os-h">On a Mac</h4>
+            <ol class="os-steps" role="list">
+              <li>Install Node.js from nodejs.org. Take the file that ends in .pkg.</li>
+              <li>Quit Claude with Cmd+Q. Open it from Applications.</li>
+              <li>In Claude: Plugins, Add, Upload plugin. Choose the zip.</li>
+              <li>Open a new empty folder. Say: <strong class="os-say">"set up the forever evolving skill"</strong></li>
+            </ol>
+            <p class="os-note">If Safari unzips the file, download it again with Chrome.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-
+  <section id="faq" class="band" aria-labelledby="faq-h">
+    <div class="wrap split">
+      <h2 id="faq-h" class="rise">Questions.</h2>
+      <div class="qa rise" style="--d: 1">
+        <details>
+          <summary>Can I get my money back?</summary>
+          <div><p>Yes. Ask within 14 days and you get a full refund. No reason needed. If you live in the EU, this holds even after you download. Elsewhere, it holds as long as you have not downloaded it yet. The 14 days start on the day you pay or the day you first get the download link, whichever is later. If you pre-order, nobody can download before <span class="day">January 1, 2027,</span> so until then you can always get all your money back.</p></div>
+        </details>
+        <details>
+          <summary>Can I cancel the monthly plan?</summary>
+          <div><p>Cancel online any time. No further charges are made. You keep premium until the end of the month you already paid for. Forgot to cancel? Ask us by email within 14 days of a $19.99 charge and we refund that charge. Cancelling by itself does not bring the money back. The 12-month plan and gifts do not renew. Nothing is charged after the one payment, and there is nothing to cancel.</p></div>
+        </details>
+        <details>
+          <summary>When is the first $19.99 charge?</summary>
+          <div><p>If you pre-order between December 23 and <span class="day">December 31, 2026,</span> your first $19.99 charge is on <span class="day">February 1, 2027.</span> To avoid it, cancel before <span class="day">February 1, 2027.</span></p></div>
+        </details>
+        <details>
+          <summary>Is it tested on a Mac?</summary>
+          <div><p>Works on Windows and Mac.</p></div>
+        </details>
+        <details>
+          <summary>What does premium add?</summary>
+          <div>
+            <p>The free edition is yours by email. Premium adds:</p>
+            <ul>
+              <li>your brand colours, fonts and tone on every reel</li>
+              <li>two more looks: solid 3D and flat 2D</li>
+              <li>an optional AI voice, through your own ElevenLabs account</li>
+              <li>new versions before the free edition gets them</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>What happens to my reels and my data?</summary>
+          <div><p>You own the videos you make with the skill. The skill makes videos on your own computer. It sends nothing to us. Your conversation with Claude is processed by Anthropic under your own agreement with them. We do not receive it. If you turn the optional AI voice on, the narration text is sent to ElevenLabs through your own account and key. You pay ElevenLabs directly.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <div class="band last">
+    <div class="wrap">
+      <div class="go go-end rise">
+        <a class="button" data-checkout="monthly" href="#preorder">Pre-order · $1</a>
+        <a class="button pre-soon" href="#preorder">Pre-order · $1</a>
+        <a class="button" href="#see">Watch the samples</a>
+        <div class="free-skill">
+          <button type="button" class="free-open" aria-expanded="false">Free skill by email</button>
+          <form class="free-form" hidden novalidate>
+            <label class="visually-hidden" for="free-name-2">Your first name</label>
+            <input id="free-name-2" class="free-name" type="text" name="first_name" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="Your name" required>
+            <label class="visually-hidden" for="free-email-2">Your email address</label>
+            <input id="free-email-2" class="free-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+            <label class="free-news" for="free-news-2">
+              <input id="free-news-2" class="free-news-box" type="checkbox" name="news">
+              <span>Send me FES news too. You can see if I open the emails and click the links.</span>
+            </label>
+            <button type="submit" class="button">Send it to me</button>
+            <p class="free-note" role="status">Confirm your email and the free skill is yours.</p>
+              <p class="free-note free-info">The skill is yours with or without the box. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+          </form>
+        </div>
+        <p class="soon-line">Pre-orders open soon.</p>
+        <p class="terms-line">$1 today. Then $19.99 every month from <span class="day">February 1, 2027,</span> until you cancel. <span class="sentence">Cancel online any time.</span></p>
+      </div>
+    </div>
+  </div>
 </main>
-
-<footer>
+<div class="coda" aria-hidden="true"></div>
+<footer data-stop>
   <div class="wrap">
     <a class="brand" href="./">
       <img src="assets/img/logo-96.png" width="44" height="44" alt="">
       <span>Forever Evolving Skill</span>
     </a>
     <ul>
-      <li><a href="privacy.html">Privacy (draft)</a></li>
-      <li><a href="terms.html">Terms (draft)</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="refunds.html">Refunds</a></li>
+      <li><a href="cancel.html">Cancel your plan</a></li>
+      <li><a href="withdraw.html">Right to withdraw</a></li>
       <li><a href="https://github.com/foreverevolvingskill" rel="noopener">GitHub</a></li>
-      <!-- PLACEHOLDERS: hidden until the real addresses exist. Set href, then remove "hidden". -->
       <li hidden><a href="#" data-todo="instagram-link">Instagram</a></li>
       <li hidden><a href="#" data-todo="contact-email">Contact</a></li>
+      <li><a href="assets/vendor/three/LICENSE.txt">Licences</a></li>
     </ul>
     <p class="small">Forever Evolving Skill is an independent product. It is not made by, endorsed by or affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic. This site uses no cookies and no trackers. Payment is taken by Shopify on its own checkout page.</p>
   </div>
 </footer>
-
+<div class="cursor" aria-hidden="true"></div>
 <script src="assets/js/countdown.js" defer></script>
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/reveal.js" defer></script>
+<script type="module" src="assets/js/taste/main.js"></script>
+<script src="assets/js/taste/showcase.js" defer></script>
+<script src="assets/js/taste/free-skill.js" defer></script>
+<script src="assets/js/taste/creature.js" defer></script>
+<script type="module" src="assets/js/taste/os-choice.js"></script>
 </body>
 </html>

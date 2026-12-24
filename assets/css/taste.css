@@ -1,0 +1,943 @@
+/* taste.html only: the second candidate, the 3D page with the design check applied.
+   Started as a copy of infinity.css. Loaded after site.css and built on its variables.
+   THE SCENE PALETTE lives in ONE place: assets/js/taste/palette.js. main.js writes it onto the page as
+   --scene-void, --scene-teal, --scene-green, --scene-deep, --scene-cream and --scene-ice, and the 3D reads the
+   same values. This file only uses them, through the --c-* names below, which fall back to the site colours
+   of site.css when no script runs. Do not write the six scene colours here.
+
+   TYPE: six sizes, set once in the block below (--t-*). Use them; do not write a new font size further down.
+   GLOW: only the mark glows: the 3D loop, and the eye and the letters F E S above it (their glow is three small
+   pictures, not a filter). Cards, the phone and the buttons carry no glow. */
+
+.inf {
+  --c-teal: var(--scene-teal, var(--green-tint));
+  --c-cream: var(--scene-cream, var(--brand-cream));
+
+  /* Page surfaces over the scene */
+  --glass: rgba(8, 12, 19, 0.74);
+  --glass-strong: rgba(8, 12, 19, 0.9);
+  --glass-feature: rgba(0, 96, 57, 0.3);
+  --scrim: rgba(4, 6, 11, 0.82);
+  --scrim-soft: rgba(4, 6, 11, 0.5);
+  --clear: rgba(4, 6, 11, 0);
+  --spot-line: rgba(88, 199, 156, 0.75);  /* light under the pointer inside a button */
+  --cursor-ring: rgba(255, 247, 227, 0.55);
+  /* the phone frame: a brushed metal edge, black glass */
+  --metal: linear-gradient(118deg, #8f948f 0%, #3c403e 14%, #6d726e 30%, #2b2e2d 50%, #575c59 68%, #a9aea8 84%, #4a4e4b 100%);
+  --metal-key: linear-gradient(90deg, #2b2e2d, #7b807c 60%, #4a4e4b);
+  --metal-key-r: linear-gradient(270deg, #2b2e2d, #7b807c 60%, #4a4e4b);
+  --metal-line: rgba(255, 255, 255, 0.2);
+  --glass-lift: rgba(196, 226, 214, 0.045);
+  --glass-sheen: rgba(214, 240, 229, 0.075);
+  --lens: #1d2c3a;
+  --type-halo: 0 0 1.4em rgba(4, 6, 11, 0.9), 0 0 0.35em rgba(4, 6, 11, 0.7);   /* dark halo that keeps type readable over light */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.3, 1);
+
+  /* The type scale. On a 1440 x 900 screen: 86, 48, 28, 20, 17 and 14 px.
+     min(2.1rem, 10.5vw): at the default text size that is 2.1rem on every screen from 320 px up; it only bites when
+     the visitor has enlarged the browser's text on a narrow phone, so the headline still fits on one line. */
+  --t-hero: clamp(min(2.1rem, 10.5vw), min(12vw, 11.2vh), 5.375rem);   /* the headline of the first screen: the largest type on the page at every width */
+  --t-h2: clamp(min(1.9rem, 9.5vw), 4.4vw, 3rem);        /* section headings (9.5vw: the same guard as in --t-hero, for "Get it January 1." on a 320 px phone with enlarged text) */
+  --t-price: clamp(2.5rem, 4.4vw, 3rem);                 /* $1, $120, $100 */
+  --t-h3: clamp(1.4rem, 2.6vw, 1.75rem);                 /* card headings, the countdown numerals */
+  --t-lead: clamp(1.125rem, 0.5vw + 1rem, 1.25rem);      /* the sentence under the headline, steps, questions, buttons */
+  --t-body: 1.0625rem;                                   /* running text */
+  --t-small: 0.875rem;                                   /* small print and labels: never smaller than 14 px */
+  --measure: 48ch;                                       /* the longest line of small print: about 55 to 60 letters (a "ch" is the width of a zero, wider than the average letter) */
+}
+@media (max-width: 699px) { .inf { --t-price: 2.25rem; } }   /* a phone: prices stay smaller than the headline (36 px against 43 px at 375) */
+body.inf { font-size: var(--t-body); line-height: 1.6; }
+
+/* ---------- The sky layers ---------- */
+.space {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: 0;
+}
+/* the large viewport height: the canvas keeps its size while a phone's address bar comes and goes */
+.space { display: block; height: 100vh; height: 100lvh; transition: opacity 0.5s ease; }   /* the scene is there in half a second (0.2 s when it opens with the flight: "The opening" below) */
+.inf .sky { transition: opacity 0.9s ease; }
+
+/* live 3D */
+.mode-live .space { opacity: 1; }
+.mode-live .sky { opacity: 0; }
+/* The two star tiles of site.css drift for ever. Under the live 3D they cannot be seen, and a running animation made
+   the browser work out styles on every frame (about 60 passes a second, measured). So they stand still there; they
+   freeze where they are while the sky fades out, and drift on if the 3D is lost and the sky comes back. */
+.mode-live .sky::before, .mode-live .sky::after { animation-play-state: paused; }
+
+/* a still: one frame drawn by the 3D (less motion asked for).
+   It stands behind the first screen only and scrolls away with it. */
+.mode-still .space {
+  position: absolute; height: 100vh; height: 100svh;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+  mask-image: linear-gradient(180deg, #000 72%, transparent);
+}
+.mode-still-gl .space { opacity: 1; transition: none; }
+.mode-still-gl .sky { opacity: 0.55; }
+.mode-still-img .sky { opacity: 0.55; }
+/* THE STILL PICTURE of the loop, in the empty block of the first screen. It is shown only where no flight can play
+   (see "The opening" below): where a flight can play, the first screen is the sky until the 3D flies in.
+     no WebGL, or the graphics context lost (.mode-still-img)      at full strength, and it stays
+     no JavaScript (<noscript> in taste.html)                      at full strength, and it stays
+     less motion asked for, or ?still (class no-flight, main.js)   dimmed from the first paint, until the 3D has drawn
+                                                                   its one still frame in its place
+     a slow connection: no 3D yet 5 s after the page opened        dimmed, until the 3D is live (class no-flight again,
+       (INTRO.giveUp in main.js; no flight plays after that)       set by main.js at that moment)
+     main.js never arrived                                         dimmed, with the words, after --intro-safety
+   The pictures are assets/img/taste/loop-wide.jpg and loop-tall.jpg (made 23 Dec 2026 from this page in ?still mode,
+   WITHOUT letters in the crossing; edges faded to the page colour inside the file). Each was cut around the middle
+   of #stage, as wide and as high as the multiples of --eye-w below, so the loop in the picture is exactly as large
+   as the live one at every size. Make them again if the loop's size rules change (scene-infinity.js, d0).
+   In the optimizing pass of 23 Dec both were saved smaller, same cut (722 x 500 and 720 x 432, 19 and 16 KB): every
+   visit fetches one of them, also when the 3D plays and it is never shown. The full-size files are in
+   _preview/backup-taste-before-optimize/. */
+.first-stage { position: relative; }
+.first-stage::before {
+  --still-w: calc(var(--eye-w) * 1.5); --still-h: calc(var(--eye-w) * 0.9);
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: 50%; width: var(--still-w); height: var(--still-h); translate: -50% -50%;
+  background: url("../img/taste/loop-wide.jpg") center / 100% 100% no-repeat;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+@media (max-aspect-ratio: 1/1) {
+  .first-stage::before {
+    --still-w: calc(var(--eye-w) * 1.3); --still-h: calc(var(--eye-w) * 0.9);
+    background-image: url("../img/taste/loop-tall.jpg");
+  }
+}
+@media (prefers-reduced-motion: reduce) { .first-stage::before { opacity: 0.6; } }
+.no-flight .first-stage::before { opacity: 0.6; }
+@media (prefers-reduced-motion: no-preference) {
+  /* main.js takes intro-hold away within --intro-safety; if it never arrives, the picture comes with the words */
+  .intro-hold:not(.mode-live):not(.mode-still) .first-stage::before { animation: still-late 0.5s ease var(--intro-safety) both; }
+}
+@keyframes still-late { from { opacity: 0; } to { opacity: 0.6; } }
+.mode-live .first-stage::before, .mode-still-gl .first-stage::before { opacity: 0; }
+.mode-still-img .first-stage::before { opacity: 1; }
+
+/* ---------- THE VISION: the FES mark as picked on 23 Dec 2026, 20:45 ("sample 2" as it was) ----------
+   Pictures of the pick: _preview/page-final-mark-phone.jpg and page-final-mark-desktop.jpg. (The file
+   lettering/eye-sketches/fes-mark-final.svg is one round older: it still has the letters on an arc.)
+   The letters F E S in ONE STRAIGHT LINE, the eye, and right under it the loop, the eye's lower point resting in the
+   dip between the two loops. ONE size sets all of it:
+     --eye-w   the width of the mark's box (290 units of the drawing; the eye itself is 270 of them, the letters are
+               set at 52 units: .vision-eye .fes below)
+   The loop follows it: the empty block #stage is as wide as the loop's centre line (0.87 of --eye-w) and its middle
+   is the crossing, 36 units under the box; the 3D sizes and places the loop from that block (scene-infinity.js, d0).
+   So eye and loop keep the same clear gap at every size. The mark is as wide as the screen allows (74%) and as high
+   as the words under it leave room for: it gives way before the headline does.
+   Colours: one blend from mint at the bottom of the loop to white at the eye's arc; the letters are cream.
+   No filter and no backdrop-filter anywhere in this block: over a picture that changes every frame they cost frames.
+   THE HEIGHT IT IS SIZED AGAINST is --vh-s: the screen as the visitor sees it when the page opens, with the browser's
+   bars showing (100svh). Plain 100vh is the screen WITHOUT the bars in Safari on an iPhone and in Chrome on Android
+   (about 80 px more), so a mark sized with it pushed the Pre-order button under the bottom bar there. Browsers
+   without svh keep 100vh. In an in-app browser and on a computer the two are the same height. */
+.inf { --vh-s: 100vh; }
+@supports (height: 100svh) { .inf { --vh-s: 100svh; } }
+.inf {
+  --eye-w: clamp(9rem, min(74vw, (var(--vh-s) - 25.5rem) * 0.97), 20rem);
+}
+@media (min-width: 700px) { .inf { --eye-w: clamp(9rem, min(74vw, (var(--vh-s) - 28rem) * 0.97), 20rem); } }   /* a wide screen: the words under it are higher */
+/* a little air above the straight letters: none to spare on a short screen, up to 1.5rem on a tall one */
+.vision { display: grid; justify-items: center; pointer-events: none; padding-top: clamp(6px, (var(--vh-s) - 700px) * 0.25, 1.5rem); }
+.vision-eye { position: relative; width: var(--eye-w); aspect-ratio: 290 / 180; }   /* 24 Dec: was 290 / 224 while the letters FES stood over the eye */
+.vision-eye svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  fill: none; stroke: url(#fes-blend); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+}
+.vision-eye .core { fill: url(#fes-core); stroke: none; }
+.vision-eye .fes {
+  font-family: "Fraunces", var(--font-head); font-weight: 650; font-variation-settings: "opsz" 72;
+  font-size: 52px; letter-spacing: 3px;   /* in units of the drawing, not screen pixels. One straight line over the eye (picked 23 Dec, 20:45: sample 2 as it was) */
+  fill: var(--c-cream); stroke: none;
+}
+/* the glow is a picture under the lines (see taste.html): no filter runs on the eye */
+.eye-hot { opacity: 0; stroke: #fff; will-change: opacity; }
+.eye-hot .core { fill: #fff; }
+/* 24 Dec, the owner: when the wave passes, ONLY THE CORE of the eye lights up, not the whole eye.
+   So the lit layer shows just the white core and a soft glow round it; its lines and its big glow picture stay off.
+   To light the whole eye again, delete the next rule. */
+.eye-hot .glow, .eye-hot .core-line, .eye-hot .body { display: none; }
+.eye-hot .core-glow { fill: url(#fes-core-glow); stroke: none; }
+.fes-hot { opacity: 0; will-change: opacity; }
+/* The light that crosses the letters: a narrow window with soft edges that main.js slides across the mark, and inside
+   it the same letters in white, slid the other way by the same amount so they stay exactly on the cream ones.
+   Only two layers move; nothing is painted again. */
+.vision-eye .sweep {
+  position: absolute; left: 0; top: 0; height: 100%; width: 16%; overflow: hidden; opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  will-change: transform, opacity;
+}
+.vision-eye .sweep > svg { left: 0; right: auto; width: 625%; will-change: transform; }
+.vision-eye .sweep .fes { fill: #fff; }
+
+/* ---------- Header: the logo only. The name stands under the loop (.eyebrow); here it stays for screen readers. ---------- */
+.inf .top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; }
+.inf .brand { font-size: var(--t-lead); }
+.inf .top .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- First screen ---------- */
+.inf main { position: relative; z-index: 1; overflow-x: clip; }   /* the soft fields behind the words never widen the page */
+.inf section { padding-block: 0; }
+
+/* Three rows, kept together in the middle of the screen: the mark's box, the loop's block, the words.
+   The loop's block hangs from the mark's box: its middle (the crossing) is 36 units of the drawing under the box
+   (0.124 of --eye-w), and it reaches down to where the loop ends. */
+.first {
+  position: relative; text-align: center;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto auto auto; align-content: center;
+}
+.inf .first { padding-top: clamp(0.6rem, 1.8vh, 1.25rem); }
+.first-stage {
+  min-height: 0; justify-self: center;
+  width: calc(var(--eye-w) * 0.87); height: calc(var(--eye-w) * 0.36);
+  margin-top: calc(var(--eye-w) * -0.056); margin-bottom: clamp(0.35rem, 1.4vh, 1rem);
+}
+/* the name, under the loop */
+.first .eyebrow {
+  margin: 0 -0.3em clamp(0.35rem, 1vh, 0.6rem) 0;
+  font-family: var(--font-head); font-weight: 500; font-size: var(--t-small); line-height: 1.2;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--c-teal); text-shadow: var(--type-halo);
+}
+/* THE NAME OPENS (24 Dec, the owner: "start with the Greek and finish with green").
+   The line under the infinity first shows the Greek capitals for F, E, S (phi, epsilon, sigma), large and white.
+   Each turns into its English letter, then the view pulls back while each word grows out of its letter, and the
+   line ends in its usual green. Same idea and the same technique as the first site's opening (site.css, "Hero
+   signature"): only opacity, transform and the inner widths move, so nothing below the line shifts.
+   main.js puts "words-in" on <html> when the words are shown. Without JavaScript, or with less motion, the line
+   simply stands there complete, in English. */
+@font-face {
+  font-family: "FES Greek"; src: url("../fonts/Inter/inter-greek-caps.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: block;
+}
+.fes-open .line { display: inline-block; white-space: nowrap; transform-origin: 50% 60%; }
+.fes-open .w { display: inline-flex; align-items: baseline; }
+.fes-open .l, .fes-open .r { display: inline-grid; }
+.fes-open .l > span { grid-area: 1 / 1; justify-self: center; }
+.fes-open .gr { font-family: "FES Greek", var(--font-head); opacity: 0; }
+.fes-open .r { grid-template-columns: 1fr; overflow: hidden; overflow: clip visible; }
+.fes-open .r > span { min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .words-in .fes-open .line { animation: fes-line 3.1s linear both; }
+  .words-in .fes-open .gr { animation: fes-greek 3.1s linear both; }
+  .words-in .fes-open .en { animation: fes-latin 3.1s linear both; }
+  .words-in .fes-open .r {
+    /* a soft edge on the growing end, so no letter is ever cut in half by a hard line */
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 1.4em), transparent) 0 0 / 100% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 calc(100% - 1.4em), transparent) 0 0 / 100% 100% no-repeat;
+    animation: fes-grow 3.1s linear both;
+  }
+  .words-in .fes-open .w:nth-child(2) > * > *, .words-in .fes-open .w:nth-child(2) > .r { animation-delay: 0.07s; }
+  .words-in .fes-open .w:nth-child(3) > * > *, .words-in .fes-open .w:nth-child(3) > .r { animation-delay: 0.14s; }
+}
+/* 0 to 16%: the three Greek letters arrive, large, white. To 42%: they hold. 42 to 54%: Greek turns into English.
+   54 to 100%: the view pulls back, the words grow out, white turns to green. */
+@keyframes fes-line {
+  0%   { opacity: 0; transform: translateY(0.3em) scale(1.9); filter: blur(8px); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: ease-out; }
+  16%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); }
+  54%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); color: var(--c-teal); text-shadow: var(--type-halo); }
+}
+/* One after the other, never both at once (two letters on top of each other look muddy):
+   the Greek letter lifts away, then the English one settles in its place. */
+@keyframes fes-greek { 0%, 42% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: translateY(-0.28em); } }
+@keyframes fes-latin { 0%, 47% { opacity: 0; transform: translateY(0.28em); } 53%, 100% { opacity: 1; transform: none; } }
+@keyframes fes-grow {
+  0%, 56% { grid-template-columns: 0fr; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  92%  { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  100% { grid-template-columns: 1fr; opacity: 1; -webkit-mask-size: calc(100% + 1.4em) 100%; mask-size: calc(100% + 1.4em) 100%; }
+}
+/* THE EYE WALKS (24 Dec, the owner's pick). A small copy of the eye mark hops along the top of the name and
+   evolves: core, eye, legs, arms, wings. Then it flies up and the loop starts again. It starts after the name
+   has opened. Only transform and opacity move, so it costs next to nothing. Without motion it is not shown. */
+.fes-open .line { position: relative; }
+.evo { position: absolute; left: 0; right: 0; bottom: 100%; height: 1.75em; pointer-events: none; letter-spacing: 0; }
+.evo-go { position: absolute; inset: 0; }
+.evo-hop { position: absolute; left: 0; bottom: -0.1em; width: 1.75em; height: 1.75em; }
+.evo svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0;
+  fill: none; stroke: var(--c-teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgba(88, 199, 156, 0.85));
+}
+.evo .w { stroke: #fff; }
+.evo .ft { fill: var(--c-teal); stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .words-in .evo-go { animation: evo-go 10s linear 3.6s infinite; }
+  .words-in .evo-hop { animation: evo-hop 0.5s cubic-bezier(0.3, 0, 0.5, 1) 3.6s infinite alternate; }
+  .words-in .evo svg { animation: 10s linear 3.6s infinite; }
+  .words-in .evo svg:nth-child(1) { animation-name: evo-1; }
+  .words-in .evo svg:nth-child(2) { animation-name: evo-2; }
+  .words-in .evo svg:nth-child(3) { animation-name: evo-3; }
+  .words-in .evo svg:nth-child(4) { animation-name: evo-4; }
+  .words-in .evo svg:nth-child(5) { animation-name: evo-5; }
+}
+/* Picking it up (assets/js/taste/creature.js adds these classes). Held: a little bigger. Let go: only the winged
+   drawing shows, flapping, while the script slides it home. */
+.evo-live .evo-hop { pointer-events: auto; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transition: scale 0.15s; }
+.evo-live .evo-hop::before { content: ""; position: absolute; inset: -0.7em; }   /* a bigger target for a finger */
+.evo.evo-held .evo-hop { cursor: grabbing; scale: 1.3; }
+.evo.evo-fly svg { visibility: hidden; }
+.evo.evo-fly svg.evo-wing { visibility: visible; opacity: 1; animation: evo-flap 0.14s ease-in-out infinite alternate; }
+@keyframes evo-flap { from { transform: scaleY(1); } to { transform: scaleY(0.7) translateY(0.08em); } }
+@keyframes evo-go { 0% { transform: translateX(0); } 92%, 100% { transform: translateX(calc(100% - 1.75em)); } }
+@keyframes evo-hop { from { transform: translateY(0) scaleY(0.92); } to { transform: translateY(-0.4em) scaleY(1.04); }   /* a low hop: the loop is close above */ }
+@keyframes evo-1 { 0% { opacity: 0; transform: scale(0.4); } 3%, 18% { opacity: 1; transform: none; } 21%, 100% { opacity: 0; } }
+@keyframes evo-2 { 0%, 18% { opacity: 0; transform: scale(0.6); } 21%, 37% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; } }
+@keyframes evo-3 { 0%, 37% { opacity: 0; transform: scale(0.6); } 40%, 56% { opacity: 1; transform: none; } 59%, 100% { opacity: 0; } }
+@keyframes evo-4 { 0%, 56% { opacity: 0; transform: scale(0.6); } 59%, 74% { opacity: 1; transform: none; } 77%, 100% { opacity: 0; } }
+@keyframes evo-5 { 0%, 74% { opacity: 0; transform: scale(0.6); } 77%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-1.1em) scale(1.15); } }
+
+.over-object .first-stage { cursor: pointer; }
+.first-copy { position: relative; padding-bottom: clamp(1.25rem, 4vh, 3rem); }
+/* a soft dark field behind the words, so they stay readable whatever passes behind them */
+.first-copy::before, .see-words::before, #pre-h::before, #looks-h::before, #looks .note::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--scrim) 0%, var(--scrim-soft) 55%, var(--clear) 100%);
+}
+.first-copy::before { left: 50%; top: -3rem; bottom: -4rem; width: min(100vw, 70rem); transform: translateX(-50%); }
+
+/* THE LETTERING (picked 23 Dec 2026: lettering 2, "Soft serif", with "Talk." in green).
+   Fraunces, weight 600, largest optical size. The font file holds only the letters of "Talk. Get a reel." and "FES",
+   with its soft axis fixed at 100, so it is 7 KB. Any other text in this font would fall back to Outfit.
+   One halo under the whole headline (a per-sentence halo would grey the end of "Talk." and the arcs). */
+@font-face {
+  font-family: "Fraunces"; src: url("../fonts/Fraunces/fraunces-headline.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+.first h1 {
+  font-family: "Fraunces", var(--font-head); font-weight: 600; font-variation-settings: "opsz" 144;
+  font-size: var(--t-hero); letter-spacing: -0.015em; word-spacing: 0.06em; white-space: nowrap;
+  text-shadow: none;
+  filter: drop-shadow(0 0 0.7em rgba(4, 6, 11, 0.9)) drop-shadow(0 0 0.175em rgba(4, 6, 11, 0.7));
+}
+.first h1 .s1 { color: var(--c-teal); }
+/* The first full stop speaks: two short arcs after "Talk.", as on a speaker sign. They hang from a zero-size anchor
+   on the baseline and are sized in em. In the drawing 1000 units = 1 em and (0, 0) is the centre of the full stop. */
+.first h1 .stop { margin-left: 0.022em; }
+.first h1 .waves { display: inline-block; position: relative; width: 0; height: 0; vertical-align: baseline; margin-right: 0.25em; }
+.first h1 .waves svg {
+  position: absolute; left: -0.0965em; top: -0.5705em; width: 1em; height: 1em; overflow: visible;
+  fill: none; stroke: var(--c-teal); stroke-linecap: round;
+}
+.first h1 .waves .w1 { stroke-width: 50; }
+.first h1 .waves .w2 { stroke-width: 50; opacity: 0.6; }
+/* the one sentence that says what it is */
+.what {
+  max-width: 34rem; margin: clamp(0.7rem, 1.8vh, 1.1rem) auto 0;
+  font-size: var(--t-lead); line-height: 1.45; color: var(--text); text-shadow: var(--type-halo);
+}
+@media (max-width: 359px) { .what { font-size: var(--t-body); } }   /* the smallest phones: 17 px, so the sentence takes three lines, not four */
+
+/* The countdown: one compact line, its date beside it on a wide screen and under it on a narrow one.
+   Always clearly smaller than the headline. Real text; the numerals come from a font with equal-width
+   figures, so they never shift sideways while they roll in. */
+.launch {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  margin-top: clamp(1.1rem, 3vh, 1.9rem); text-shadow: var(--type-halo);
+}
+.count { display: flex; align-items: baseline; justify-content: center; gap: clamp(0.7rem, 3.2vw, 1.25rem); white-space: nowrap; }
+.count[hidden] { display: none; }
+.no-count #count { display: none; }   /* countdown.js never arrived (main.js sets the class): no row of dashes; the date line stays */
+.unit { display: inline-flex; align-items: baseline; gap: 0.3rem; }
+.unit .n {
+  font-family: var(--font-digits); font-weight: 300; color: var(--text);
+  font-size: var(--t-h3); line-height: 1.2;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+  display: inline-block; min-width: 1.3em; text-align: right;   /* "--" and "15" take the same room, in any font */
+}
+.unit .l { font-size: var(--t-small); line-height: 1.2; color: var(--text-soft); }
+@media (max-width: 479px) {
+  .unit .l .long { display: none; }   /* "min" and "sec" on a small phone */
+  /* A phone whose owner has enlarged the browser's text (root 20 or 24 px): the row is capped by the screen's width, so
+     the seconds are never cut off at the right edge. At the default text size every min() below gives the first
+     value, so nothing changes there (checked from 320 px up). */
+  .count { gap: clamp(min(0.7rem, 3.5vw), 3.2vw, 1.25rem); }
+  .unit { gap: min(0.3rem, 1.5vw); }
+  .unit .n { font-size: min(var(--t-h3), 7vw); }
+  .unit .l { font-size: min(var(--t-small), 4.4vw); }
+}
+
+/* "We are live." takes the place of the countdown */
+.live { font-family: var(--font-head); font-weight: 700; color: var(--text); font-size: var(--t-h3); line-height: 1.2; }
+.live[hidden] { display: none; }
+
+.when { font-size: var(--t-body); line-height: 1.45; color: var(--text-soft); text-wrap: balance; }
+.when strong { color: var(--text); font-weight: 600; white-space: nowrap; }
+.inf .live + .when { margin-top: 0; }
+/* After the launch moment the script hides the countdown and shows "We are live."; the date line goes too. */
+.count[hidden] ~ .when { display: none; }
+@media (min-width: 1000px) {
+  .launch { flex-direction: row; justify-content: center; align-items: baseline; gap: 1.5rem; }
+  /* a hairline between the time left and the date; it belongs to the countdown, so it goes when the countdown goes */
+  .count::after { content: ""; align-self: center; width: 1px; height: 1.25rem; margin-left: 0.25rem; background: var(--line-strong); }
+}
+
+/* The row of links of the first screen, once more at the end of the page: two buttons, "Pre-order · $1" (filled)
+   and "Watch the samples" (outlined), with the renewal line under them (the legal review asks for that line under
+   every button that starts the monthly plan). Which of the two Pre-order links shows follows from the checkout
+   link's own address, which countdown.js sets: no other script is needed (see the next comment). */
+.inf .go {
+  margin-top: clamp(1.1rem, 3vh, 1.9rem);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.25rem;
+}
+.inf .go .button { min-height: 56px; min-width: 0; padding-inline: 2rem; }
+@media (max-width: 479px) { .inf .go .button { width: min(100%, 15rem); } }   /* a phone: the two stacked buttons are equally wide */
+/* The pre-order button is always there (23 Dec 2026). Store closed: ".pre-soon" shows, goes to the prices, and
+   "Pre-orders open soon." stands under the row. Store open: the checkout link shows in its place.
+   The renewal line is under the button in both cases. */
+.inf .go .terms-line { display: block; flex: 0 0 100%; margin-top: 0.1rem; color: var(--text-soft); text-shadow: var(--type-halo); }
+.inf .go .soon-line { flex: 0 0 100%; margin-top: 0.35rem; font-size: var(--t-small); line-height: 1.5; color: var(--c-teal); text-shadow: var(--type-halo); }
+.inf .go a[data-checkout][href]:not([href^="#"]) ~ .pre-soon,
+.inf .go a[data-checkout][href]:not([href^="#"]) ~ .soon-line { display: none; }
+.terms-line { margin-top: 0.75rem; font-size: var(--t-small); line-height: 1.5; color: var(--text-quiet); text-wrap: balance; }
+
+/* A short wide screen (a 1366 x 768 laptop): the words give up a little room so the object keeps at least 40% */
+@media (max-height: 820px) and (min-width: 700px) {
+  .inf { --t-hero: clamp(2.1rem, 8.8vh, 4.4rem); }
+  .launch, .first .go { margin-top: 1rem; }
+  .first .go .button { min-height: 50px; padding-block: 0.6rem; }
+  .first-copy { padding-bottom: 1.25rem; }
+}
+
+/* ---------- The opening ----------
+   The words of the first screen wait while the 3D flies in, then rise. Hooks (assets/js/taste/main.js):
+     <html class="intro-hold">   in the HTML from the start: the children of [data-intro] are hidden
+     <html class="intro-in">     set by main.js at the landing: they rise, one a little after the other
+                                 (taken away again 1.4 s later)
+     <html class="intro-fly">    set by the engine while the flight plays: the 3D comes up fast
+   --intro-safety: the words show by themselves after this time, whatever happens. The 3 s here is for a page whose
+   main.js never arrives. When main.js runs it moves the value to INTRO.safety (5.1 s): a first visit builds the 3D
+   from nothing and lands at about 3.4 to 4.9 s, and the words must not come before that.
+   While they wait, main.js also keeps their links from being pressed.
+   Never hidden with less motion asked for, or without JavaScript (<noscript> in taste.html).
+   On taste.html [data-intro] has five children: the name, the headline, the sentence, the countdown with its date,
+   the links. (The delays for a sixth to an eighth child below are spare.)
+   TWO NAMES for the same keyframes, on purpose: the waiting animation (intro-safety) and the rise at the landing
+   (intro-rise). With one name the browser keeps the waiting animation and only changes its delay: by the landing
+   it has already run longer than the new delay and the rise together, so the words would jump in without rising
+   (measured on this page before the second name: 0 to 1 in one frame). A new name starts a new animation. */
+:root { --intro-rise: 0.4s; --intro-safety: 3s; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-hold [data-intro] > * { animation: intro-safety var(--intro-rise) var(--ease-out) var(--intro-safety) both; }
+  .intro-in [data-intro] > * { animation: intro-rise var(--intro-rise) var(--ease-out) calc(var(--intro-i, 0) * 30ms) both; }
+  [data-intro] > :nth-child(2) { --intro-i: 1; } [data-intro] > :nth-child(3) { --intro-i: 2; }
+  [data-intro] > :nth-child(4) { --intro-i: 3; } [data-intro] > :nth-child(5) { --intro-i: 4; }
+  [data-intro] > :nth-child(6) { --intro-i: 5; } [data-intro] > :nth-child(7) { --intro-i: 6; }
+  [data-intro] > :nth-child(n + 8) { --intro-i: 7; }
+  .intro-fly .space { transition-duration: 0.2s; }
+  /* THE VISION in the opening. It waits like the words (and shows by itself with them if main.js never arrives).
+     main.js sets vision-in on <html> when the camera is home: the whole mark (letters, eye, glow) comes up softly,
+     growing a touch as it does, in about half a second. No pop. It is there before the loop lands; then the eye
+     lights up, a light crosses F E S and the words rise. Where no flight plays it simply stands there.
+     (Drawing the lines in stroke by stroke was tried: with the colour blend on them it held the flight for a
+     tenth of a second. A fade moves one layer and costs nothing.) */
+  .intro-hold:not(.vision-in) .vision { animation: intro-safety var(--intro-rise) var(--ease-out) var(--intro-safety) both; }
+  .vision-in .eye-base { animation: vision-in 0.55s var(--ease-out) both; transform-origin: 50% 64%; }
+}
+@keyframes vision-in { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: none; } }
+@keyframes intro-rise { from { opacity: 0; transform: translate3d(0, 1.1rem, 0); } to { opacity: 1; transform: none; } }
+@keyframes intro-safety { from { opacity: 0; transform: translate3d(0, 1.1rem, 0); } to { opacity: 1; transform: none; } }
+
+/* ---------- Buttons: the pointer pulls them a little, and a light follows it inside the button. No glow around them. ---------- */
+.inf .button {
+  position: relative; isolation: isolate; overflow: hidden;
+  font-size: var(--t-lead); box-shadow: 0 0 0 1px var(--line);
+  translate: var(--bx, 0) var(--by, 0);
+  transition: translate 0.5s var(--ease-out), transform 0.25s ease, box-shadow 0.25s ease;
+}
+.inf .button:hover { box-shadow: 0 0 0 1px var(--line-strong); }
+.inf .button.pull { transition: translate 0.12s linear, transform 0.25s ease, box-shadow 0.25s ease; }
+.inf .button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle 5.5rem at var(--px, 50%) var(--py, 50%), var(--spot-line), transparent 72%);
+  transition: opacity 0.35s ease;
+}
+.inf .button:hover::before { opacity: 0.55; }
+/* The second button of a pair is an outline, so one button leads: "Watch the samples" beside "Pre-order · $1",
+   and the 12-month button beside the monthly one. */
+.inf .go .pre-soon ~ .button, .inf .offer:not(.feature) .offer-button {
+  background: transparent; color: var(--text); box-shadow: 0 0 0 1px var(--line-strong);
+}
+.inf .go .pre-soon ~ .button:hover, .inf .offer:not(.feature) .offer-button:hover {
+  color: var(--text); box-shadow: 0 0 0 1px var(--text);
+}
+/* BUY LINKS. countdown.js gives each one its address (CHECKOUT, REFERRAL). A link is a button only when it has a
+   real address. While the address is empty, countdown.js takes the href away, marks the link aria-disabled and
+   writes "Opens soon" into it, as on countdown.html: here that link is not shown on the first screen and at the end
+   of the page, and inside a card it is one plain line in the button's place (not a button that cannot be pressed).
+   Without JavaScript the address is still "#...", and the link is not shown. No other script is needed for this. */
+.inf a[data-checkout]:not([href]), .inf a[data-checkout][href^="#"],
+.inf a[data-referral]:not([href]), .inf a[data-referral][href^="#"] { display: none; }
+.inf .card a[data-checkout][aria-disabled="true"], .inf .card a[data-referral][aria-disabled="true"] {
+  display: block; width: auto; min-height: 0; margin-top: 1.4rem; padding: 0; border-radius: 0; overflow: visible;
+  background: none; box-shadow: none; translate: none; transform: none; pointer-events: none; cursor: default;
+  color: var(--c-teal); font: 500 var(--t-lead) / 1.4 var(--font-head); text-align: left;
+}
+
+/* ---------- Sections ---------- */
+.inf section.band { position: relative; padding-block: clamp(2.5rem, 7vh, 5rem); scroll-margin-top: 0; }
+.inf section h2 { font-size: var(--t-h2); letter-spacing: -0.015em; text-shadow: var(--type-halo); }
+
+/* Things fade in and rise a little, once, as they come on screen: half a second
+   (main.js adds the classes; without it, or with less motion asked for, they are simply there). */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise { opacity: 0; transform: translateY(1.25rem); }
+  .js .rise.in {
+    opacity: 1; transform: none;
+    transition: opacity 0.5s ease calc(var(--d, 0) * 60ms), transform 0.5s var(--ease-out) calc(var(--d, 0) * 60ms);
+  }
+  /* reached with the Tab key before it has faded in: it is there at once, so the focus ring never sits on nothing */
+  .js .rise:focus-within { opacity: 1; transform: none; transition: none; }
+}
+
+/* Cards: dark glass with a hairline. No light, no glow. */
+.card {
+  position: relative; isolation: isolate;
+  background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius);
+}
+@media (hover: hover) and (min-width: 860px) {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card { -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25); }
+  }
+}
+/* Not over the live 3D: blurring a picture that changes every frame stalled the page for a quarter of a second each
+   time a card came on screen (measured on infinity.html), and the scene is already kept dark behind the cards, so
+   nothing is lost. (.card is the only rule in this file with a backdrop-filter: the offers, the two small cards
+   and the list under "What you need." all carry it.) */
+.mode-live .card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- The sample reel ---------- */
+.see { display: grid; gap: clamp(2rem, 6vw, 5rem); align-items: center; justify-items: center; }
+.see-words { position: relative; text-align: center; }
+.see-words::before { inset: -3rem -1rem; }
+#pre-h { position: relative; }
+#pre-h::before { inset: -2.5rem -1rem; }
+@media (min-width: 860px) {
+  .see { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); justify-items: start; }
+  .see-words { text-align: left; }
+  .see figure { justify-self: center; }
+  /* the screen the first button jumps to stands alone: the next heading starts below the fold */
+  .inf #see { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; }
+  /* ONE COLUMN for the whole page: the logo, the reel section and the footer start on the same left edge as the
+     looks, the offers, "What you need." and "Questions." (56rem) */
+  .inf .top .wrap, .inf .wrap.see, .inf footer .wrap { width: min(100% - 2.5rem, 56rem); }
+}
+/* the four steps: plain lines beside one hairline, no numerals */
+.steps-line {
+  list-style: none; margin: clamp(1.25rem, 3.5vw, 2.25rem) 0 0; padding: 0.15rem 0 0.15rem 1.25rem;
+  border-left: 1px solid var(--line-strong);
+  display: grid; gap: 0.7rem; justify-items: start; text-align: left;
+}
+.steps-line li {
+  font-family: var(--font-head); font-weight: 500; font-size: var(--t-lead); line-height: 1.3; color: var(--text);
+  text-shadow: var(--type-halo);
+}
+/* on a narrow screen the list is one block, centred as a whole */
+@media (max-width: 859px) { .steps-line { width: fit-content; max-width: 100%; margin-inline: auto; } }   /* fit-content: as wide as its longest line, and a line breaks before it would leave the screen (enlarged text) */
+
+.see figure { display: grid; justify-items: center; perspective: 1100px; }
+/* The same frame as on countdown.html ("#see .phone" in countdown.css), in the proportions of a current iPhone Pro:
+   a 9 to 19.5 screen, a thin even bezel (about 2.5% of the body's width), corners of about 15% of the width,
+   the pill cut-out and the home bar. Drawn here; no maker's logo or product image. The reel is shown whole. */
+.inf .phone {
+  --phone-w: min(270px, 62vw);
+  position: relative; width: var(--phone-w);
+  padding: calc(var(--phone-w) * 0.022);
+  border-radius: calc(var(--phone-w) * 0.155);
+  border: 3px solid transparent;                          /* the metal edge, with the black bezel inside it */
+  background: linear-gradient(var(--space-product), var(--space-product)) padding-box, var(--metal) border-box;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease-out);
+  box-shadow: inset 0 0 0 1px var(--metal-line), 0 2.5rem 6rem -1rem var(--space-product);   /* its own dark shadow only */
+}
+.inf .phone video {
+  width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: contain; background: var(--space-product);
+  border-radius: calc(var(--phone-w) * 0.125);
+}
+/* the glass: the whole screen a hair lighter than the bezel, and one soft reflection across it */
+.phone-glass {
+  position: absolute; z-index: 1; inset: calc(var(--phone-w) * 0.022); border-radius: calc(var(--phone-w) * 0.125); pointer-events: none;
+  background: linear-gradient(116deg, var(--glass-sheen) 0%, transparent 34%), var(--glass-lift);
+}
+/* the side keys: three on the left, one on the right, in one pseudo-element that only shows outside the body */
+.inf .phone::after {
+  content: ""; position: absolute; inset: 0 -5.5px; pointer-events: none;
+  background:
+    var(--metal-key) left 17% / 2.5px 4.2% no-repeat,
+    var(--metal-key) left 26.5% / 2.5px 7.6% no-repeat,
+    var(--metal-key) left 37.5% / 2.5px 7.6% no-repeat,
+    var(--metal-key-r) right 31% / 2.5px 12% no-repeat;
+}
+.phone-cut, .phone-bar { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); border-radius: 999px; pointer-events: none; }
+.phone-cut {
+  top: calc(var(--phone-w) * 0.062); width: calc(var(--phone-w) * 0.31); height: calc(var(--phone-w) * 0.09);
+  background: radial-gradient(circle at 84% 50%, var(--lens) 0, var(--lens) 2%, transparent 11%), var(--space-product);   /* solid black, a tiny glint of the lens */
+}
+.phone-bar { bottom: calc(var(--phone-w) * 0.05); width: calc(var(--phone-w) * 0.35); height: 4px; background: var(--line-strong); }
+.inf figcaption { position: relative; z-index: 1; font-size: var(--t-body); margin-top: 1.4rem; color: var(--text-soft); text-shadow: var(--type-halo); }   /* above the phone's shadow */
+/* a large screen: the same section, grown with it */
+@media (min-width: 1400px) and (min-height: 900px) {
+  .inf .phone { --phone-w: clamp(270px, 32vh, 360px); }
+  .steps-line { gap: 0.9rem; }
+}
+
+/* the one quiet button on the phone: pause and play, 48 by 48 px (so it stays over 44 px while the phone leans to the pointer) */
+.reel-toggle {
+  position: absolute; right: calc(var(--phone-w) * 0.045); bottom: calc(var(--phone-w) * 0.035); z-index: 3;   /* in the black under the reel */
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 0; background: transparent; color: var(--text);
+  display: grid; place-items: center; opacity: 0.7; transition: opacity 0.25s ease;
+}
+.reel-toggle:hover, .reel-toggle:focus-visible { opacity: 1; }
+.reel-toggle:focus-visible { border-radius: 50%; }
+.reel-toggle[hidden] { display: none; }
+/* two bars (pause) or a triangle (play), drawn with borders */
+.reel-toggle span { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.reel-toggle.is-paused span {
+  width: 0; height: 0; margin-left: 3px; border-right: 0;
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid currentColor;
+}
+
+/* ---------- Three looks: one real still for each ---------- */
+#looks-h { position: relative; }
+#looks-h::before { inset: -2.5rem -1rem; }
+.looks-row {
+  list-style: none; margin: clamp(1.5rem, 4vw, 2.75rem) auto 0; padding: 0; max-width: 56rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+}
+.looks-row img { width: 100%; height: auto; border-radius: var(--radius-small); border: 1px solid var(--line); background: var(--space-product); }
+.inf .looks-row figcaption { margin-top: 0.8rem; text-align: left; }
+.looks-row figcaption strong { color: var(--text); font-weight: 600; }
+.note { margin-top: 1.5rem; font-size: var(--t-small); line-height: 1.5; color: var(--text-quiet); text-shadow: var(--type-halo); }
+/* the loop's bright band passes right behind this small line: it gets the same soft dark field as the headings,
+   around its own words only (it was the one text on the page under 4.5 to 1 against the lightest light behind it) */
+#looks .note { position: relative; width: fit-content; margin-inline: auto; }
+#looks .note::before {
+  inset: -1.1rem -6rem;   /* wide, so the field is still dense at both ends of the line */
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--scrim) 0%, var(--scrim) 45%, var(--clear) 100%);
+}
+/* a phone: three rows, the still on the left and its label beside it */
+@media (max-width: 699px) {
+  .looks-row { grid-template-columns: 1fr; gap: 0.9rem; }
+  .looks-row figure { display: grid; grid-template-columns: minmax(0, 0.52fr) minmax(0, 0.48fr); gap: 1rem; align-items: center; }
+  .inf .looks-row figcaption { margin-top: 0; }
+  .looks-row figcaption strong { display: block; font-family: var(--font-head); font-size: var(--t-lead); }
+}
+
+/* ---------- The two offers ---------- */
+.offers, .duo, .split { display: grid; gap: var(--gap); max-width: 56rem; margin-inline: auto; }
+.offers { margin-top: clamp(1.5rem, 4vw, 2.75rem); }
+.offer, .mini {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: clamp(1.5rem, 3.4vw, 2.25rem);
+}
+.offer.feature { border-color: var(--green-tint); background: linear-gradient(180deg, var(--glass-feature), var(--glass) 62%); }
+@media (min-width: 700px) {
+  .offers, .duo { grid-template-columns: 1fr 1fr; row-gap: 0; }
+  /* where the browser can, the two cards share their rows, so prices, buttons and small print line up */
+  @supports (grid-template-rows: subgrid) {
+    .offer, .mini { display: grid; grid-template-rows: subgrid; justify-items: start; align-content: start; }
+    .offer { grid-row: span 6; }
+    .mini { grid-row: span 4; }
+  }
+}
+/* the name of the plan, and (12 months) one plain line beside it: "Pre-order only" */
+.offer-head { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.offer-name { font-size: var(--t-lead); font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--green-tint); }
+.offer-note { font-size: var(--t-small); line-height: 1.3; color: var(--text-soft); }
+.offer-price { margin-top: 0.7rem; font-family: var(--font-head); font-weight: 600; font-size: var(--t-lead); line-height: 1.1; color: var(--text); }
+.offer-price .price { font-size: var(--t-price); font-weight: 700; margin-right: 0.12em; }
+.offer-sub { margin-top: 0.5rem; line-height: 1.5; }
+.offer-get { margin-top: 0.9rem; line-height: 1.5; color: var(--text); }
+.offer-button { margin-top: 1.4rem; width: 100%; min-height: 56px; }
+.offer .terms-line { margin-top: 1.1rem; }
+/* under the two cards: the small print, no wider than about 60 letters. Two paragraphs of the same small size
+   (--t-small, 14 px): the one from countdown.html, then the no-limit line. */
+.inf .fine { max-width: var(--measure); margin-top: clamp(1.5rem, 4vw, 2.25rem); font-size: var(--t-small); line-height: 1.6; text-shadow: var(--type-halo); }
+.inf .fine + .fine { margin-top: 0.5rem; }
+
+/* ---------- Share your link / Give a year ---------- */
+.inf section .mini h2 { font-size: var(--t-lead); color: var(--green-tint); text-shadow: none; letter-spacing: 0; line-height: 1.3; }
+.mini-body, .mini-foot { width: 100%; }
+.mini-big span { display: block; }
+.mini-big { margin-top: 0.7rem; font-family: var(--font-head); font-weight: 700; font-size: var(--t-h3); line-height: 1.15; color: var(--text); }
+#gift .mini-big { font-size: var(--t-price); line-height: 1.1; }   /* a price, at the size of the offer prices */
+.mini-line { margin-top: 0.6rem; line-height: 1.5; }
+.mini .button { margin-top: 1.4rem; min-height: 56px; width: 100%; }
+.mini-foot .terms-line { margin-top: 1.1rem; }
+.mini-foot .terms-line + .terms-line { margin-top: 0.35rem; }
+
+/* ---------- What you need, and Questions: the heading on the left, the answers on the right ---------- */
+.split { align-items: start; }
+@media (min-width: 860px) { .split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); column-gap: clamp(2rem, 6vw, 5rem); } }
+@media (max-width: 859px) { .split > h2 { text-align: center; } }   /* a phone: centred, like every other section heading */
+/* a wide screen: the heading stays beside its card while the card is on screen (the card with the Windows / Mac steps
+   is a whole screen tall), then leaves with it. The engine keeps the scene dark behind it as it moves (engine.js,
+   "sticky" in resize and _updateMask). */
+@media (min-width: 860px) { .split > h2 { position: sticky; top: clamp(1.5rem, 10vh, 5rem); } }
+.need-list { list-style: none; margin: 0; padding: 0.4rem clamp(1.25rem, 3vw, 1.75rem); }
+.need-list li { padding-block: 0.95rem; line-height: 1.45; color: var(--text); }
+.need-list li + li { border-top: 1px solid var(--line); }
+
+/* ---------- Windows or Mac: the steps once you have the download (in "What you need.", under the list) ----------
+   Every rule is scoped under .os-choice and uses the variables of site.css and taste.css: no new colour, font or
+   size. The block is a .card, so it gets the dark glass, the hairline and the radius from taste.css.
+   Without JavaScript the tabs are hidden (the hidden attribute) and both lists stand one after the other, each
+   under its heading. With it (assets/js/taste/os-choice.js sets data-os on the block) the two lists share one place, so the card
+   keeps its height when the visitor switches. */
+.os-choice { min-width: 0; padding: clamp(1.4rem, 3.2vw, 1.9rem) clamp(1.25rem, 3vw, 1.75rem); }
+@media (min-width: 860px) { .split > .os-choice { grid-column: 2; } }   /* under the list, beside the heading */
+
+.os-choice .os-label { font-size: var(--t-lead); font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--green-tint); text-shadow: none; }
+.os-choice .os-big { margin-top: 0.7rem; font-family: var(--font-head); font-weight: 700; font-size: var(--t-h3); line-height: 1.15; color: var(--text); }
+.os-choice .os-line { margin-top: 0.6rem; line-height: 1.5; text-wrap: pretty; }
+
+/* The two tabs: one pill with two halves, each 48 px tall. The chosen half is filled like the page's main button. */
+.os-choice .os-tabs {
+  margin-top: 1.4rem; padding: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--glass-strong);
+}
+.os-choice .os-tab {
+  -webkit-appearance: none; appearance: none; margin: 0; border: 0; cursor: pointer;
+  min-width: 0; min-height: 48px; padding: 0.5rem 0.75rem; border-radius: 999px;
+  background: transparent; color: var(--text-soft);
+  font-family: var(--font-head); font-weight: 600; font-size: var(--t-lead); line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.os-choice .os-tab:hover { color: var(--text); }
+.os-choice .os-tab[aria-selected="true"] { background: var(--button-bg); color: var(--button-text); }
+.os-choice .os-tab:focus-visible { outline-offset: 3px; border-radius: 999px; }   /* the white ring of site.css, round */
+
+/* The two lists. Stacked in one place once the tabs work; the one not chosen keeps its room but cannot be seen,
+   read aloud or reached with the keyboard (visibility). */
+.os-choice .os-panels { margin-top: 0.5rem; }
+.os-choice .os-panel { min-width: 0; }
+.os-choice[data-os] .os-panels { display: grid; }
+.os-choice[data-os] .os-panel { grid-area: 1 / 1; display: flex; flex-direction: column; transition: opacity 0.25s ease; }
+.os-choice[data-os] .os-note { margin-top: auto; }   /* if one list is a line longer, the spare room of the other sits above its last hairline */
+.os-choice[data-os] .os-panel[data-off] { visibility: hidden; opacity: 0; transition: none; }
+.os-choice .os-panel:focus-visible { outline-offset: 6px; border-radius: var(--radius-small); }
+
+/* the heading of each list, seen only without JavaScript */
+.os-choice .os-h { margin: 1.4rem 0 0; font-family: var(--font-head); font-weight: 600; font-size: var(--t-lead); line-height: 1.3; color: var(--text); }
+
+/* numbered steps: the lines and hairlines of the list above (.need-list), with a mint numeral */
+.os-choice .os-steps { list-style: none; margin: 0; padding: 0; counter-reset: os-step; }
+.os-choice .os-steps li {
+  counter-increment: os-step; position: relative; padding: 0.95rem 0 0.95rem 2rem;
+  line-height: 1.45; color: var(--text); overflow-wrap: anywhere; text-wrap: pretty;
+}
+.os-choice .os-steps li + li { border-top: 1px solid var(--line); }
+.os-choice .os-steps li::before {
+  content: counter(os-step); position: absolute; left: 0; top: 0.95rem;
+  font-family: var(--font-head); font-weight: 600; line-height: 1.45; color: var(--c-teal);
+  font-variant-numeric: tabular-nums;
+}
+.os-choice .os-say { font-weight: 600; color: var(--c-teal); }   /* the words to say */
+
+/* one small line for that system */
+.os-choice .os-note { margin-top: 0; padding-top: 0.95rem; border-top: 1px solid var(--line); font-size: var(--t-small); line-height: 1.5; color: var(--text-soft); text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  .os-choice .os-tab, .os-choice[data-os] .os-panel { transition: none; }
+}
+
+.qa { display: grid; gap: 0.6rem; }
+.qa details { background: var(--glass-strong); border: 1px solid var(--line); border-radius: var(--radius-small); }
+.qa summary {
+  list-style: none; cursor: pointer; min-height: 56px; padding: 0.9rem clamp(1.25rem, 3vw, 1.75rem);   /* the same side padding as .need-list and .os-choice above: one left edge for the whole column */
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font-family: var(--font-head); font-weight: 600; font-size: var(--t-lead); line-height: 1.3; color: var(--text);
+}
+.qa summary::-webkit-details-marker { display: none; }
+/* a plus that becomes a minus, drawn with two short lines */
+.qa summary::after {
+  content: ""; flex: none; width: 14px; height: 14px; color: var(--c-teal);
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.qa details[open] summary::after { background-size: 100% 2px, 2px 0; }
+.qa summary:focus-visible { outline-offset: 2px; border-radius: var(--radius-small); }
+.qa details > div { padding: 0.35rem clamp(1.25rem, 3vw, 1.75rem) 1.2rem; max-width: var(--measure); line-height: 1.55; }   /* a little room under the question's focus ring */
+.qa ul { margin: 0.45rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+
+/* ---------- The end of the page: the row of links once more ---------- */
+.inf .last { position: relative; padding-block: clamp(1.5rem, 5vh, 3.5rem) clamp(1rem, 3vh, 2rem); text-align: center; }   /* room under it: the loop stands right below */
+.inf .last .go { margin-top: 0; }
+
+/* ---------- The quiet place before the footer, and the footer ---------- */
+.coda { height: clamp(8rem, 30vh, 18rem); }
+@media (max-width: 699px) { .coda { height: clamp(9rem, 28vh, 15rem); } }
+.mode-still .coda { height: clamp(3rem, 8vh, 6rem); }
+.inf footer {
+  position: relative; z-index: 1; padding-block: 2.5rem 3rem;
+  background: linear-gradient(180deg, var(--clear), var(--scrim) 45%); border-top: 0;
+}
+.inf footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.inf footer .brand { justify-self: start; }   /* the link is the logo and the name, not the whole row (the footer's .wrap is a grid in site.css) */
+.inf footer ul { gap: 0.25rem 1.75rem; font-size: var(--t-body); }
+.inf footer li a { display: inline-flex; align-items: center; min-height: 48px; padding-block: 0; }
+.inf footer .small { max-width: var(--measure); font-size: var(--t-small); line-height: 1.6; }
+@media (max-width: 699px) {
+  .inf footer { padding-top: 2rem; }
+  .inf footer .wrap { gap: 1.1rem; }
+  .inf footer ul { gap: 0 1.1rem; }
+  .steps-line { gap: 0.5rem; }
+  /* the scene stays behind the cards, not in their small print */
+  .offer, .mini { background: var(--glass-strong); }
+  .offer.feature { background: linear-gradient(180deg, var(--glass-feature), transparent 62%), var(--glass-strong); }
+  .offers .offer-get { margin-top: 0.6rem; }
+}
+
+/* ---------- Even line breaks ----------
+   Headings and centred lines break into lines of equal length; the longer lines on the cards never leave
+   one word alone at the end. */
+.inf h1, .inf h2, .inf h3, .inf .center, .inf figcaption, .first p { text-wrap: balance; }
+.offer-get, .offer .terms-line, .mini-line, .mini .terms-line, .inf footer .small, .qa p, .qa li, .need-list li { text-wrap: pretty; }
+.offer-sub { text-wrap: balance; }   /* two short sentences: the break falls between them, not two words before the end */
+@media (max-width: 379px) { .inf footer ul { display: grid; grid-template-columns: repeat(2, fit-content(calc(50% - 1rem))); gap: 0 2rem; } }   /* never wider than the screen, also with enlarged text */
+.nb { display: inline-block; white-space: nowrap; }
+.sentence { display: inline-block; }   /* a break falls between two sentences, not inside one */
+.day { white-space: nowrap; }   /* a date never breaks over two lines */
+
+/* ---------- Over the 3D object a small ring follows the pointer: it can be pressed (desktop only). No glow. ---------- */
+.cursor { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mode-live .cursor {
+    display: block; position: fixed; left: 0; top: 0; z-index: 0; pointer-events: none;
+    width: 0; height: 0; opacity: 0; transition: opacity 0.4s ease; will-change: transform;
+  }
+  .mode-live .cursor.on { opacity: 1; }
+  .mode-live .cursor::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 3.25rem; height: 3.25rem; margin: -1.625rem 0 0 -1.625rem;
+    border-radius: 50%; border: 1px solid var(--cursor-ring); opacity: 0; scale: 0.4;
+    transition: opacity 0.4s ease, scale 0.5s var(--ease-out);
+  }
+  .over-object .cursor::after { opacity: 1; scale: 1; }
+  .pressing .cursor::after { scale: 0.62; }
+}
+
+/* ---------- Less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .space, .inf .sky, .first-stage::before { transition: none; }
+  .inf .button, .inf .phone { transition: none; translate: none; transform: none; }
+}
+
+/* ---------- THE SHOWCASE ("One sentence in. A reel out."): the owner's format of 23 Dec, moved here on 24 Dec from
+   showcase\landing.html. One best reel in a gold frame, then five niches with a free and a premium reel side by side.
+   Every class is prefixed fs- and scoped under .fes-show, so nothing here touches the rest of the page.
+   The reels and their pictures are in assets/video/showcase and assets/img/showcase; which reel sits where is the
+   list SHOWCASE at the top of assets/js/taste/showcase.js. Nothing loads until the section scrolls into view. ---------- */
+/* ===== FES showcase section. Everything is scoped under .fes-show so it can drop into the site. ===== */
+.fes-show{--bg:#05090A;--teal:#58C79C;--green:#006039;--cream:#FFF7E3;--gold:#FFC94D;--gold2:#FF9F1C;
+  color:var(--cream);font-family:inherit;padding:72px 20px 90px;
+  background:linear-gradient(180deg,transparent,rgba(4,6,11,.84) 9%,rgba(4,6,11,.84) 91%,transparent);overflow-x:hidden;overflow-x:clip} /* clip: the breathing gold glow is wider than a phone screen and made the page slide sideways a few pixels */ /* plain page colour: no seam where the section meets the page above; the glow lives on the reel itself */
+.fes-show .fs-wrap{max-width:1040px;margin:0 auto}
+.fes-show .fs-eyebrow{display:block;text-align:center;font-size:13px;letter-spacing:4px;font-weight:800;color:var(--gold)}
+.fes-show h2{text-align:center;font-size:clamp(32px,5vw,56px);line-height:1.05;margin:12px 0 10px;letter-spacing:-1px}
+.fes-show h2 em{font-style:normal;color:var(--teal)}
+.fes-show .fs-lead{text-align:center;max-width:560px;margin:0 auto;color:#b8c7c0;font-size:17px;line-height:1.5}
+
+/* ---- the best reel: gold neon frame ---- */
+.fes-show .fs-hero{position:relative;width:min(340px,78vw);margin:46px auto 14px}
+.fes-show .fs-hero:before{content:"";position:absolute;inset:-40px;border-radius:70px;
+  background:radial-gradient(closest-side,rgba(255,201,77,.45),rgba(255,159,28,.15) 60%,transparent);filter:blur(18px);
+  animation:fes-breathe 3.2s ease-in-out infinite}
+.fes-show .fs-ring{position:relative;padding:5px;border-radius:40px;overflow:hidden;
+  box-shadow:0 0 18px rgba(255,201,77,.9),0 0 60px rgba(255,159,28,.55),0 0 120px rgba(255,201,77,.3)}
+.fes-show .fs-ring:before{content:"";position:absolute;inset:-60%;
+  background:conic-gradient(from 0deg,#FFF3C4,var(--gold),var(--gold2),#7a4a00,var(--gold),#FFF3C4,var(--gold2),#7a4a00,#FFF3C4);
+  animation:fes-spin 4s linear infinite}
+.fes-show .fs-ring .fs-screen{position:relative;border-radius:35px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.fes-show .fs-badge{position:absolute;z-index:3;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(180deg,#FFE7A1,var(--gold));color:#2a1a00;font-weight:900;font-size:13px;letter-spacing:2.5px;
+  padding:8px 16px;border-radius:999px;box-shadow:0 0 22px rgba(255,201,77,.8)}
+.fes-show .fs-hero-cta{display:block;text-align:center;margin-top:26px;color:#9fb5ab;font-weight:500;font-size:14px;letter-spacing:.3px}
+@keyframes fes-spin{to{transform:rotate(360deg)}}
+@keyframes fes-breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+
+/* ---- shared video tile ---- */
+.fes-show video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.fes-show .fs-tile{position:relative;cursor:pointer}
+.fes-show .fs-sound{position:absolute;z-index:2;right:12px;bottom:12px;background:rgba(5,9,10,.72);border:1px solid rgba(255,247,227,.3);
+  color:var(--cream);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;pointer-events:none}
+.fes-show .fs-tile.on .fs-sound{display:none}
+
+/* ---- free vs premium ---- */
+.fes-show .fs-compare-head{margin:96px 0 8px;text-align:center}
+.fes-show .fs-compare-head h3{font-size:clamp(26px,3.6vw,40px);margin:0 0 8px}
+.fes-show .fs-compare-head h3 em{font-style:normal;color:var(--teal)}
+.fes-show .fs-compare-head p{margin:0;color:#b8c7c0;font-size:16px}
+.fes-show .fs-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 30px}
+.fes-show .fs-tab{background:none;border:1px solid #2c4a3f;color:var(--cream);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.fes-show .fs-tab.on{background:var(--teal);border-color:var(--teal);color:#05090A}
+.fes-show .fs-niche{display:none}.fes-show .fs-niche.on{display:block}
+.fes-show .fs-said{text-align:center;font-size:18px;margin:0 0 22px;color:#d9e3de}
+.fes-show .fs-said b{color:var(--cream)}
+.fes-show .fs-pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:640px;margin:0 auto}
+.fes-show .fs-col .fs-phone{border-radius:28px;overflow:hidden;aspect-ratio:9/16;border:3px solid #24382f;position:relative}
+.fes-show .fs-col.prem .fs-phone{border-color:var(--teal);box-shadow:0 0 30px rgba(88,199,156,.35)}
+.fes-show .fs-label{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.fes-show .fs-label b{font-size:13px;letter-spacing:2px;padding:5px 10px;border-radius:999px}
+.fes-show .fs-col.free .fs-label b{background:var(--cream);color:#05090A}
+.fes-show .fs-col.prem .fs-label b{background:var(--teal);color:#05090A}
+.fes-show .fs-label span{font-size:14px;color:#9fb5ab}
+.fes-show .fs-diff{margin:12px 2px 0;padding:0;list-style:none;font-size:14px;line-height:1.5;color:#c9d6d0}
+.fes-show .fs-diff li:before{content:"· ";color:var(--teal);font-weight:800}
+.fes-show .fs-col.free .fs-diff li:before{color:#9fb5ab}
+.fes-show .fs-go{display:block;width:max-content;margin:40px auto 0;background:var(--teal);color:#05090A;text-decoration:none;font-weight:800;font-size:17px;padding:15px 30px;border-radius:999px}
+@media (max-width:560px){.fes-show .fs-pair{gap:12px}.fes-show .fs-diff{font-size:12.5px}.fes-show .fs-label span{display:none}.fes-show .fs-said{font-size:16px}}
+/* ---- scroll reveal: parts rise in as the section scrolls into view; the gold frame lights up ---- */
+.fes-show .fs-rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.fes-show .fs-rv.in{opacity:1;transform:none}
+.fes-show .fs-hero.fs-rv{transform:translateY(60px) scale(.86)}
+.fes-show .fs-hero.fs-rv.in{transform:none}
+.fes-show .fs-hero .fs-ring{transition:box-shadow 1.2s ease .3s}
+.fes-show .fs-hero:not(.in) .fs-ring{box-shadow:none}
+.fes-show .fs-hero:not(.in):before{opacity:0}
+.fes-show .fs-hero .fs-badge{transition:opacity .5s ease .9s,transform .5s ease .9s}
+.fes-show .fs-hero:not(.in) .fs-badge{opacity:0;transform:translateX(-50%) translateY(10px)}
+.fes-show .fs-pair .fs-col.fs-rv:nth-child(2){transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.fes-show .fs-ring:before,.fes-show .fs-hero:before{animation:none}.fes-show .fs-rv{opacity:1;transform:none;transition:none}}
+
+/* on the landing page: the page's own heading font, and room so the section does not touch its neighbours */
+.fes-show h2,.fes-show h3{font-family:var(--font-head);font-weight:700;color:var(--fs-cream,#FFF7E3)}
+.fes-show .fs-tab{font-family:var(--font-head);min-height:44px}
+.fes-show .fs-go{font-family:var(--font-head);min-height:56px;display:flex;align-items:center}
+
+/* without JavaScript the showcase has no reels to show, so it stays away (main.js sets "js" on <html>) */
+html:not(.js) .fes-show { display: none; }
+
+/* ---------- FREE SKILL BY EMAIL (24 Dec): a quiet third control under the two buttons ---------- */
+.free-skill { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 0.15rem; }
+.free-open {
+  appearance: none; -webkit-appearance: none; background: none; border: 0; cursor: pointer;
+  min-height: 44px; padding: 0 0.9rem; color: var(--c-teal);
+  font-family: var(--font-head); font-weight: 600; font-size: var(--t-lead); text-decoration: underline; text-underline-offset: 0.25em;
+  text-shadow: var(--type-halo);
+}
+.free-open:hover { color: var(--text); }
+.free-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; width: min(100%, 26rem); }
+.free-form[hidden] { display: none; }
+.free-form input {
+  flex: 1 1 12rem; min-width: 0; min-height: 52px; padding: 0 1.1rem; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(4, 6, 11, 0.72); color: var(--text);
+  font: 400 1rem/1.2 var(--font-body, inherit);
+}
+.free-form input::placeholder { color: var(--text-quiet); }
+/* Name and email side by side where there is room, one under the other on a phone. The button is always its own row. */
+.free-form .free-name { flex: 1 1 10rem; }
+.free-form .free-email { flex: 1 1 14rem; }
+.free-form .button { flex: 1 1 100%; min-height: 52px; padding-inline: 1.4rem; }
+.free-note { flex: 0 0 100%; margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-soft); text-shadow: var(--type-halo); text-wrap: balance; }
+.free-note.is-ok { color: var(--c-teal); }
+/* The news box (24 Dec, the owner: "Yes, add the box"). It starts empty; the skill comes with or without it. */
+.free-news { flex: 0 0 100%; display: flex; align-items: flex-start; gap: 0.6rem; min-height: 44px; padding-block: 0.4rem; font-size: 0.86rem; line-height: 1.45; text-align: left; color: var(--text-soft); cursor: pointer; }
+.free-form .free-news-box { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--c-teal); }
+.free-info { font-size: 0.78rem; color: var(--text-quiet); }
+.free-info a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
