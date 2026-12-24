@@ -10,7 +10,7 @@ if (document.querySelector(".fes-show")) {
    Paths are relative to the page (taste.html). Poster = a still shown before loading.
    ===================================================================== */
 var SHOWCASE = {
-  hero: { video: "assets/video/showcase/r38-web.mp4", poster: "assets/img/showcase/r38.jpg" }, // r38-web.mp4 = the same reel at 720 wide (2 MB, the full one is 12 MB)
+  hero: { video: "assets/video/showcase/best-loop.mp4", poster: "assets/img/showcase/best-loop.webp" }, // 24 Dec: the 5 s loop of best moments the owner asked for (showcase\\teaser\\, made by the video chat). Before it: r38-web.mp4
   niches: [
     { name: "Food & drink",  said: "make a reel about my smash burger place",
       free:    { video: "assets/video/showcase/food-free.mp4", poster: "assets/img/showcase/food-free.webp" },

@@ -940,6 +940,8 @@ html:not(.js) .fes-show { display: none; }
 /* The news box (24 Dec, the owner: "Yes, add the box"). It starts empty; the skill comes with or without it. */
 .free-news { flex: 0 0 100%; display: flex; align-items: flex-start; gap: 0.6rem; min-height: 44px; padding-block: 0.4rem; font-size: 0.86rem; line-height: 1.45; text-align: left; color: var(--text-soft); cursor: pointer; }
 .free-form .free-news-box { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--c-teal); }
+/* The quick check Kit sometimes asks for, shown in a frame under the form (free-skill.js, check()). */
+.free-check { flex: 0 0 100%; width: min(100%, 26rem); height: 30rem; border: 0; border-radius: 16px; background: #fff; }
 .free-info { font-size: 0.78rem; color: var(--text-quiet); }
 .free-info a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
