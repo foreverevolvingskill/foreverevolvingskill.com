@@ -5,32 +5,33 @@ if (document.querySelector(".fes-show")) {
 /* =====================================================================
    SWAP VIDEOS HERE. This is the only part to edit.
    hero    = the best-of-the-best reel (gold neon frame)
-   niches  = 5 niches, each with the sentence that was said,
-             one free reel and one premium reel.
+   niches  = 4 businesses, each with the sentence that was said, what premium was also given (also),
+             one free reel and one premium reel. 24 Dec: the owner's four pairs, made with version 1.3 (showcase\PAIRS_V4.md).
    Paths are relative to the page (taste.html). Poster = a still shown before loading.
    ===================================================================== */
 var SHOWCASE = {
   hero: { video: "assets/video/showcase/best-loop.mp4", poster: "assets/img/showcase/best-loop.webp" }, // 24 Dec: the 5 s loop of best moments the owner asked for (showcase\\teaser\\, made by the video chat). Before it: r38-web.mp4
   niches: [
-    { name: "Food & drink",  said: "make a reel about my smash burger place",
-      free:    { video: "assets/video/showcase/food-free.mp4", poster: "assets/img/showcase/food-free.webp" },
-      premium: { video: "assets/video/showcase/food-premium.mp4", poster: "assets/img/showcase/food-premium.webp" } },
-    { name: "Beauty",        said: "make a reel about winter sunscreen",
-      free:    { video: "assets/video/showcase/beauty-free.mp4", poster: "assets/img/showcase/beauty-free.webp" },
-      premium: { video: "assets/video/showcase/beauty-premium.mp4", poster: "assets/img/showcase/beauty-premium.webp" } },
-    { name: "Fitness",       said: "make a reel about lifting at 40",
-      free:    { video: "assets/video/showcase/fitness-free.mp4", poster: "assets/img/showcase/fitness-free.webp" },
-      premium: { video: "assets/video/showcase/fitness-premium.mp4", poster: "assets/img/showcase/fitness-premium.webp" } },
-    { name: "Creators",      said: "make a reel about my travel channel",
-      free:    { video: "assets/video/showcase/creators-free.mp4", poster: "assets/img/showcase/creators-free.webp" },
-      premium: { video: "assets/video/showcase/creators-premium.mp4", poster: "assets/img/showcase/creators-premium.webp" } },
-    { name: "Shops",         said: "make a reel about my flower shop",
-      free:    { video: "assets/video/showcase/shops-free.mp4", poster: "assets/img/showcase/shops-free.webp" },
-      premium: { video: "assets/video/showcase/shops-premium.mp4", poster: "assets/img/showcase/shops-premium.webp" } }
+    { name: "Flower shop", said: "make a reel about my flower shop, bouquets from €25, sent today, order online",
+      also: "two brand colours, a font, the shop's name and one picture",
+      free:    { video: "assets/video/showcase/flowers-free.mp4", poster: "assets/img/showcase/flowers-free.webp" },
+      premium: { video: "assets/video/showcase/flowers-premium.mp4", poster: "assets/img/showcase/flowers-premium.webp" } },
+    { name: "Burger place", said: "make a reel about my smash burger place, the double was €12 and is €9 this week",
+      also: "two brand colours, a font, the shop's name and one picture",
+      free:    { video: "assets/video/showcase/burger-free.mp4", poster: "assets/img/showcase/burger-free.webp" },
+      premium: { video: "assets/video/showcase/burger-premium.mp4", poster: "assets/img/showcase/burger-premium.webp" } },
+    { name: "Airport taxi", said: "make a reel about my airport taxi, 24 hours a day, fixed price €45",
+      also: "two brand colours, a font and the company's name",
+      free:    { video: "assets/video/showcase/taxi-free.mp4", poster: "assets/img/showcase/taxi-free.webp" },
+      premium: { video: "assets/video/showcase/taxi-premium.mp4", poster: "assets/img/showcase/taxi-premium.webp" } },
+    { name: "Furniture shop", said: "make a reel about my furniture shop, 20% off everything this week",
+      also: "two brand colours, a font and the shop's name",
+      free:    { video: "assets/video/showcase/furniture-free.mp4", poster: "assets/img/showcase/furniture-free.webp" },
+      premium: { video: "assets/video/showcase/furniture-premium.mp4", poster: "assets/img/showcase/furniture-premium.webp" } }
   ],
   // What each column promises. Same for every niche.
   freeDiff:    ["Glowing white lines", "Your own voice or captions", "Free forever"],
-  premiumDiff: ["Your brand colours and fonts", "Solid 3D and flat 2D looks", "AI voice, newest releases first"]
+  premiumDiff: ["Your brand colours and fonts", "Whole places in solid 3D", "AI voice, newest releases first"]
 };
 /* ===================================================================== */
 
@@ -65,7 +66,7 @@ var SHOWCASE = {
   SHOWCASE.niches.forEach(function(n,i){
     var b=document.createElement('button');b.className='fs-tab'+(i===0?' on':'');b.textContent=n.name;tabs.appendChild(b);
     var d=document.createElement('div');d.className='fs-niche'+(i===0?' on':'');
-    d.innerHTML='<p class="fs-said">Said: <b>"'+n.said+'"</b></p>';
+    d.innerHTML='<p class="fs-said">Said: <b>"'+n.said+'"</b><small>A sample business. Premium also got '+n.also+'.</small></p>';
     var p=document.createElement('div');p.className='fs-pair';
     p.appendChild(col('free',n.free,SHOWCASE.freeDiff));p.appendChild(col('premium',n.premium,SHOWCASE.premiumDiff));
     d.appendChild(p);box.appendChild(d);

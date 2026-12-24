@@ -886,6 +886,7 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
 .fes-show .fs-niche{display:none}.fes-show .fs-niche.on{display:block}
 .fes-show .fs-said{text-align:center;font-size:18px;margin:0 0 22px;color:#d9e3de}
 .fes-show .fs-said b{color:var(--cream)}
+.fes-show .fs-said small{display:block;margin-top:6px;font-size:14px;color:#9fb5ab}
 .fes-show .fs-pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:640px;margin:0 auto}
 .fes-show .fs-col .fs-phone{border-radius:28px;overflow:hidden;aspect-ratio:9/16;border:3px solid #24382f;position:relative}
 .fes-show .fs-col.prem .fs-phone{border-color:var(--teal);box-shadow:0 0 30px rgba(88,199,156,.35)}
