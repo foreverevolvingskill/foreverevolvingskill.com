@@ -29,7 +29,7 @@ var FREE_SKILL_NAME_FIELD = "fields[first_name]";   // Kit's own name for the fi
       if (news && news.checked && FREE_SKILL_NEWS_TAG) data.append(FREE_SKILL_NEWS_FIELD, FREE_SKILL_NEWS_TAG);
       note.textContent = "Sending...";
       fetch(FREE_SKILL_FORM, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() })
-        .then(function () { note.textContent = "Done. Check your inbox: one tap to confirm, and the free skill is yours."; note.classList.add("is-ok"); input.value = ""; nameIn.value = ""; if (news) news.checked = false; })
+        .then(function () { note.textContent = "Done. Check your inbox: one tap to confirm, and the free skill is yours. Not there in a minute? Look in spam."; note.classList.add("is-ok"); input.value = ""; nameIn.value = ""; if (news) news.checked = false; })
         .catch(function () { note.textContent = "That did not go through. Please try again in a minute."; });
     });
   })(boxes[i]);

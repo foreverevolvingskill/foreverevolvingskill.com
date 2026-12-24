@@ -201,51 +201,37 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
   font-family: var(--font-head); font-weight: 500; font-size: var(--t-small); line-height: 1.2;
   letter-spacing: 0.3em; text-transform: uppercase; color: var(--c-teal); text-shadow: var(--type-halo);
 }
-/* THE NAME OPENS (24 Dec, the owner: "start with the Greek and finish with green").
-   The line under the infinity first shows the Greek capitals for F, E, S (phi, epsilon, sigma), large and white.
-   Each turns into its English letter, then the view pulls back while each word grows out of its letter, and the
-   line ends in its usual green. Same idea and the same technique as the first site's opening (site.css, "Hero
-   signature"): only opacity, transform and the inner widths move, so nothing below the line shifts.
-   main.js puts "words-in" on <html> when the words are shown. Without JavaScript, or with less motion, the line
-   simply stands there complete, in English. */
-@font-face {
-  font-family: "FES Greek"; src: url("../fonts/Inter/inter-greek-caps.woff2") format("woff2");
-  font-weight: 400 700; font-style: normal; font-display: block;
-}
+/* THE NAME OPENS (24 Dec). The line under the infinity first shows the letters F E S, large and white. Then the
+   view pulls back while each word grows out of its letter, and the line ends in its usual green. English only: the
+   owner took the Greek letters out the same day. Only opacity, transform and the inner widths move, so nothing
+   below the line shifts. main.js puts "words-in" on <html> when the words are shown. Without JavaScript, or with
+   less motion, the line simply stands there complete. */
 .fes-open .line { display: inline-block; white-space: nowrap; transform-origin: 50% 60%; }
 .fes-open .w { display: inline-flex; align-items: baseline; }
 .fes-open .l, .fes-open .r { display: inline-grid; }
-.fes-open .l > span { grid-area: 1 / 1; justify-self: center; }
-.fes-open .gr { font-family: "FES Greek", var(--font-head); opacity: 0; }
 .fes-open .r { grid-template-columns: 1fr; overflow: hidden; overflow: clip visible; }
 .fes-open .r > span { min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .words-in .fes-open .line { animation: fes-line 3.1s linear both; }
-  .words-in .fes-open .gr { animation: fes-greek 3.1s linear both; }
-  .words-in .fes-open .en { animation: fes-latin 3.1s linear both; }
+  .words-in .fes-open .line { animation: fes-line 2.6s linear both; }
   .words-in .fes-open .r {
     /* a soft edge on the growing end, so no letter is ever cut in half by a hard line */
     -webkit-mask: linear-gradient(90deg, #000 calc(100% - 1.4em), transparent) 0 0 / 100% 100% no-repeat;
     mask: linear-gradient(90deg, #000 calc(100% - 1.4em), transparent) 0 0 / 100% 100% no-repeat;
-    animation: fes-grow 3.1s linear both;
+    animation: fes-grow 2.6s linear both;
   }
-  .words-in .fes-open .w:nth-child(2) > * > *, .words-in .fes-open .w:nth-child(2) > .r { animation-delay: 0.07s; }
-  .words-in .fes-open .w:nth-child(3) > * > *, .words-in .fes-open .w:nth-child(3) > .r { animation-delay: 0.14s; }
+  .words-in .fes-open .w:nth-child(2) > .r { animation-delay: 0.07s; }
+  .words-in .fes-open .w:nth-child(3) > .r { animation-delay: 0.14s; }
 }
-/* 0 to 16%: the three Greek letters arrive, large, white. To 42%: they hold. 42 to 54%: Greek turns into English.
-   54 to 100%: the view pulls back, the words grow out, white turns to green. */
+/* 0 to 18%: F E S arrive, large, white. To 44%: they hold. 44 to 100%: the view pulls back, the words grow out,
+   white turns to green. */
 @keyframes fes-line {
   0%   { opacity: 0; transform: translateY(0.3em) scale(1.9); filter: blur(8px); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: ease-out; }
-  16%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); }
-  54%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  18%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); }
+  44%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
   100% { opacity: 1; transform: scale(1); filter: blur(0); color: var(--c-teal); text-shadow: var(--type-halo); }
 }
-/* One after the other, never both at once (two letters on top of each other look muddy):
-   the Greek letter lifts away, then the English one settles in its place. */
-@keyframes fes-greek { 0%, 42% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: translateY(-0.28em); } }
-@keyframes fes-latin { 0%, 47% { opacity: 0; transform: translateY(0.28em); } 53%, 100% { opacity: 1; transform: none; } }
 @keyframes fes-grow {
-  0%, 56% { grid-template-columns: 0fr; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  0%, 46% { grid-template-columns: 0fr; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
   92%  { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
   100% { grid-template-columns: 1fr; opacity: 1; -webkit-mask-size: calc(100% + 1.4em) 100%; mask-size: calc(100% + 1.4em) 100%; }
 }
@@ -264,14 +250,18 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
 .evo .w { stroke: #fff; }
 .evo .ft { fill: var(--c-teal); stroke: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .words-in .evo-go { animation: evo-go 10s linear 3.6s infinite; }
-  .words-in .evo-hop { animation: evo-hop 0.5s cubic-bezier(0.3, 0, 0.5, 1) 3.6s infinite alternate; }
-  .words-in .evo svg { animation: 10s linear 3.6s infinite; }
-  .words-in .evo svg:nth-child(1) { animation-name: evo-1; }
-  .words-in .evo svg:nth-child(2) { animation-name: evo-2; }
-  .words-in .evo svg:nth-child(3) { animation-name: evo-3; }
-  .words-in .evo svg:nth-child(4) { animation-name: evo-4; }
-  .words-in .evo svg:nth-child(5) { animation-name: evo-5; }
+  .words-in .evo-go { animation: evo-go 10s linear 3.1s infinite; }
+  .words-in .evo-hop { animation: evo-hop 0.5s cubic-bezier(0.3, 0, 0.5, 1) 3.1s infinite alternate; }
+  .words-in .evo svg { animation: 10s linear 3.1s infinite; }
+  /* ONE body; its parts grow out of it on the same 10 s clock (24 Dec: "seamless, not just frame switch") */
+  .words-in .evo svg.evo-body { animation-name: evo-life; }   /* "svg.evo-body": must outrank the rule above, which sets no name */
+  .words-in .evo-body * { animation: 10s linear 3.1s infinite; }
+  .words-in .evo-body .eb { animation-name: evo-rise; }
+  .words-in .evo-body .ec { animation-name: evo-core; }
+  .words-in .evo-body .el { animation-name: evo-lid; }
+  .words-in .evo-body .eg { animation-name: evo-leg; }
+  .words-in .evo-body .ea { animation-name: evo-arm; }
+  .words-in .evo-body .ew { animation-name: evo-wings; }
 }
 /* Picking it up (assets/js/taste/creature.js adds these classes). Held: a little bigger. Let go: only the winged
    drawing shows, flapping, while the script slides it home. */
@@ -283,11 +273,23 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
 @keyframes evo-flap { from { transform: scaleY(1); } to { transform: scaleY(0.7) translateY(0.08em); } }
 @keyframes evo-go { 0% { transform: translateX(0); } 92%, 100% { transform: translateX(calc(100% - 1.75em)); } }
 @keyframes evo-hop { from { transform: translateY(0) scaleY(0.92); } to { transform: translateY(-0.4em) scaleY(1.04); }   /* a low hop: the loop is close above */ }
-@keyframes evo-1 { 0% { opacity: 0; transform: scale(0.4); } 3%, 18% { opacity: 1; transform: none; } 21%, 100% { opacity: 0; } }
-@keyframes evo-2 { 0%, 18% { opacity: 0; transform: scale(0.6); } 21%, 37% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; } }
-@keyframes evo-3 { 0%, 37% { opacity: 0; transform: scale(0.6); } 40%, 56% { opacity: 1; transform: none; } 59%, 100% { opacity: 0; } }
-@keyframes evo-4 { 0%, 56% { opacity: 0; transform: scale(0.6); } 59%, 74% { opacity: 1; transform: none; } 77%, 100% { opacity: 0; } }
-@keyframes evo-5 { 0%, 74% { opacity: 0; transform: scale(0.6); } 77%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-1.1em) scale(1.15); } }
+/* The growth, in order: a small core appears; the lid opens over it; legs push it up off the line; arms reach out;
+   the arms fold away as wings unfold; it flaps, lifts off and fades; then the loop starts again.
+   Each part is scaled from the point where it is attached, so it grows out of the body. */
+.evo-body * { vector-effect: non-scaling-stroke; }
+.evo-body { stroke-width: 1.5px; }
+.evo-body .ec { transform-origin: 16px 21px; }
+.evo-body .el { transform-origin: 16px 17px; }
+.evo-body .eg { transform-origin: 16px 19px; }
+.evo-body .ea1, .evo-body .ew1 { transform-origin: 4px 16px; }
+.evo-body .ea2, .evo-body .ew2 { transform-origin: 28px 16px; }
+@keyframes evo-life { 0% { opacity: 0; transform: scale(0.5); } 3%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-1.1em) scale(1.15); } }
+@keyframes evo-rise { 0%, 38% { transform: translateY(7px); animation-timing-function: ease-in-out; } 54%, 100% { transform: none; } }
+@keyframes evo-core { 0% { transform: scale(0.45); animation-timing-function: ease-out; } 18%, 100% { transform: none; } }
+@keyframes evo-lid { 0%, 15% { transform: scaleX(0); opacity: 0; } 16% { transform: scaleX(0.05); opacity: 1; animation-timing-function: ease-out; } 34%, 100% { transform: none; opacity: 1; } }
+@keyframes evo-leg { 0%, 37% { transform: scaleY(0); opacity: 0; } 38% { transform: scaleY(0); opacity: 1; animation-timing-function: ease-in-out; } 54%, 100% { transform: none; opacity: 1; } }
+@keyframes evo-arm { 0%, 55% { transform: scale(0); opacity: 0; } 56% { transform: scale(0.05); opacity: 1; animation-timing-function: ease-out; } 68%, 74% { transform: none; opacity: 1; animation-timing-function: ease-in; } 83% { transform: scale(0.05); opacity: 1; } 84%, 100% { transform: scale(0); opacity: 0; } }
+@keyframes evo-wings { 0%, 73% { transform: scale(0); opacity: 0; } 74% { transform: scale(0.05); opacity: 1; animation-timing-function: ease-out; } 87% { transform: none; opacity: 1; } 89.5% { transform: scaleY(0.68); opacity: 1; } 92% { transform: none; opacity: 1; } 94.5% { transform: scaleY(0.68); opacity: 1; } 97% { transform: none; opacity: 1; } 100% { transform: scaleY(0.68); opacity: 1; } }
 
 .over-object .first-stage { cursor: pointer; }
 .first-copy { position: relative; padding-bottom: clamp(1.25rem, 4vh, 3rem); }

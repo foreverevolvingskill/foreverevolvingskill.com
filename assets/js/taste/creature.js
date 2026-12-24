@@ -7,13 +7,11 @@
   var evo = document.querySelector(".evo");
   if (!evo || !evo.getAnimations || !window.CSS || !CSS.supports("translate", "1px 1px")) return;
   var go = evo.querySelector(".evo-go"), hop = evo.querySelector(".evo-hop");
-  var DELAY = 3600;   // the walk starts this long after the name opens (same number as in taste.css)
+  var DELAY = 3100;   // the walk starts this long after the name opens (same number as in taste.css)
   var held = false, flying = false, x0 = 0, y0 = 0, timer = 0;
 
-  function anims() {
-    var all = go.getAnimations().concat(hop.getAnimations()), s = hop.querySelectorAll("svg");
-    for (var i = 0; i < s.length; i++) all = all.concat(s[i].getAnimations());
-    return all;
+  function anims() {   // the walk, the hop, and every part of the body that is growing
+    return go.getAnimations().concat(hop.getAnimations({ subtree: true }));
   }
   function centre() { var r = hop.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
 
