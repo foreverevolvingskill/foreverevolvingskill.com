@@ -201,39 +201,45 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
   font-family: var(--font-head); font-weight: 500; font-size: var(--t-small); line-height: 1.2;
   letter-spacing: 0.3em; text-transform: uppercase; color: var(--c-teal); text-shadow: var(--type-halo);
 }
-/* THE NAME OPENS (24 Dec). The line under the infinity first shows the letters F E S, large and white. Then the
-   view pulls back while each word grows out of its letter, and the line ends in its usual green. English only: the
-   owner took the Greek letters out the same day. Only opacity, transform and the inner widths move, so nothing
-   below the line shifts. main.js puts "words-in" on <html> when the words are shown. Without JavaScript, or with
-   less motion, the line simply stands there complete. */
-.fes-open .line { display: inline-block; white-space: nowrap; transform-origin: 50% 60%; }
-.fes-open .w { display: inline-flex; align-items: baseline; }
-.fes-open .l, .fes-open .r { display: inline-grid; }
-.fes-open .r { grid-template-columns: 1fr; overflow: hidden; overflow: clip visible; }
-.fes-open .r > span { min-width: 0; }
+/* THE NAME OPENS (24 Dec). The line under the infinity first shows the letters F E S, large and white, gathered
+   in the middle. Then each letter glides in ONE straight move to its place while its word fades in behind it, and
+   the line ends in its usual green. English only: the owner took the Greek letters out the same day.
+   SMOOTHER (24 Dec evening, the owner: "make the FES -> Forever Evolving Skill more smooth"). Before, the words
+   grew in width while the whole line shrank, so the E slid right and then left, and letters were cut in half on
+   the way. Now nothing changes size in the layout: the line always has its final width, each word only MOVES
+   (transform) and its rest is uncovered by a soft wipe. name-open.js measures where F, E and S stand and gives
+   each word its start (--dx) and the size of the start (--s). Without that script the words just fade in.
+   The rules name ".line > .w" on purpose: the walking eye inside the line has parts with the class "w" too.
+   main.js puts "words-in" on <html> when the words are shown. With less motion the line simply stands there. */
+.fes-open .line { display: inline-block; white-space: nowrap; }
+.fes-open .line > .w { display: inline-flex; align-items: baseline; transform-origin: 0 60%; }
+.fes-open .line > .w > .l, .fes-open .line > .w > .r { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-  .words-in .fes-open .line { animation: fes-line 2.6s linear both; }
-  .words-in .fes-open .r {
-    /* a soft edge on the growing end, so no letter is ever cut in half by a hard line */
-    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 1.4em), transparent) 0 0 / 100% 100% no-repeat;
-    mask: linear-gradient(90deg, #000 calc(100% - 1.4em), transparent) 0 0 / 100% 100% no-repeat;
-    animation: fes-grow 2.6s linear both;
+  .words-in .fes-open .line { animation: fes-line 2.5s linear both; }
+  .words-in .fes-open .line > .w { animation: fes-word 2.5s linear both; will-change: transform; }
+  .words-in .fes-open .line > .w > .r {
+    /* a wide soft edge on the uncovering side: letters fade in, none is cut by a hard line */
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 1.6em), transparent) 0 0 / 100% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 calc(100% - 1.6em), transparent) 0 0 / 100% 100% no-repeat;
+    animation: fes-wipe 2.5s linear both;
   }
-  .words-in .fes-open .w:nth-child(2) > .r { animation-delay: 0.07s; }
-  .words-in .fes-open .w:nth-child(3) > .r { animation-delay: 0.14s; }
 }
-/* 0 to 18%: F E S arrive, large, white. To 44%: they hold. 44 to 100%: the view pulls back, the words grow out,
-   white turns to green. */
+/* 0 to 15%: F E S arrive out of a soft blur, white. To 30%: a short hold. 30 to 100%: one glide to their places,
+   white turns to green. The words uncover from 50%, a little behind the glide: these numbers were worked out so a
+   growing word never reaches the next word (start of the wipe, its easing, the 1.6em soft edge). Change them together. */
 @keyframes fes-line {
-  0%   { opacity: 0; transform: translateY(0.3em) scale(1.9); filter: blur(8px); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: ease-out; }
-  18%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); }
-  44%  { opacity: 1; transform: scale(1.9); filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  100% { opacity: 1; transform: scale(1); filter: blur(0); color: var(--c-teal); text-shadow: var(--type-halo); }
+  0%   { opacity: 0; transform: translateY(0.25em); filter: blur(6px); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  15%  { opacity: 1; transform: none; filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); }
+  30%  { opacity: 1; transform: none; filter: blur(0); color: #fff; text-shadow: 0 0 1.1em var(--c-teal), 0 0 0.3em rgba(255, 255, 255, 0.7); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  100% { opacity: 1; transform: none; filter: blur(0); color: var(--c-teal); text-shadow: var(--type-halo); }
 }
-@keyframes fes-grow {
-  0%, 46% { grid-template-columns: 0fr; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  92%  { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-  100% { grid-template-columns: 1fr; opacity: 1; -webkit-mask-size: calc(100% + 1.4em) 100%; mask-size: calc(100% + 1.4em) 100%; }
+@keyframes fes-word {
+  0%, 30% { transform: translateX(var(--dx, 0px)) scale(var(--s, 1)); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  100% { transform: translateX(0) scale(1); }
+}
+@keyframes fes-wipe {
+  0%, 50% { opacity: 0; -webkit-mask-size: 0% 100%; mask-size: 0% 100%; animation-timing-function: cubic-bezier(0.85, 0, 0.35, 1); }
+  100% { opacity: 1; -webkit-mask-size: calc(100% + 1.6em) 100%; mask-size: calc(100% + 1.6em) 100%; }
 }
 /* THE EYE WALKS (24 Dec, the owner's pick). A small copy of the eye mark hops along the top of the name and
    evolves: core, eye, legs, arms, wings. Then it flies up and the loop starts again. It starts after the name
