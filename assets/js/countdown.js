@@ -7,12 +7,14 @@ var LAUNCH = Date.UTC(2027, 0, 7, 16, 47, 0);
 // THE CHECKOUT ADDRESSES (monthly, 12 months, gift card). Paste the Shopify links between the quotes.
 // While one is empty, its button reads "Opens soon" and cannot be clicked.
 var CHECKOUT = {
-  monthly: "",
-  yearly: "",
-  gift: ""
+  monthly: "https://shop.foreverevolvingskill.com/products/forever-evolving-skill-premium-monthly",
+  yearly: "https://shop.foreverevolvingskill.com/products/forever-evolving-skill-premium-12-months",
+  gift: "https://shop.foreverevolvingskill.com/products/forever-evolving-skill-premium-gift-12-months"
 };
 
 // THE REFERRAL SIGN-UP ADDRESS (the "Get your code" button). Same rule: empty means "Opens soon".
+// 24 Dec 2026, the owner: "Launch without it". It stays empty until the creator program opens
+// (its address is in checkout-kit\shopify-finish\LINKS.md).
 var REFERRAL = "";
 
 (function () {

@@ -194,8 +194,10 @@ const EYE = {
   tapAt: 0.2,       // share of a pressed pulse's lap after which the eye lights up: the wave is back at the crossing, under the V
   flare: 900,       // ms the eye stays lit (it comes up in the first fifth, then fades)
   sweepAfter: 130,  // ms from the eye lighting up to the light starting across F E S
-  sweep: 620        // ms the light takes to cross F E S
+  sweep: 620,       // ms the light takes to cross F E S
+  blink: 300        // ms the eye takes to close and open again when a pressed light has finished its lap
 };
+const eyeBase = document.querySelector(".eye-base");
 const eyeHot = document.querySelector(".eye-hot"), fesHot = document.querySelector(".fes-hot"), sweepEl = document.querySelector(".vision-eye .sweep"), sweepIn = document.querySelector(".vision-eye .sweep > svg");
 // The eye and the letters appear (the opening only, and only while the words still wait: an eye that already
 // stands there is not drawn a second time).
@@ -218,6 +220,13 @@ function flare() {
   }
 }
 
+// The eye blinks: it closes to a line and opens again. For a pressed light that has finished its lap (the owner,
+// 24 Dec: "when you click on infinity, the eye should blink when the loop of infinity ends").
+function blink() {
+  if (lessMotion.matches || !eyeBase || !eyeBase.animate) return;
+  eyeBase.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(0.06)", offset: 0.42, easing: "ease-out" }, { transform: "scaleY(1)" }], { duration: EYE.blink, easing: "ease-in" });
+}
+
 async function boot() {
   if (params.get("webgl") === "0") { setMode("img"); showWords(true); return; }
   if (!hasWebGL()) { setMode("img"); showWords(true); return; }
@@ -231,7 +240,8 @@ async function boot() {
     engine.onLand = () => { mark("fes-landed"); const waiting = !wordsShown; flare(); if (waiting) setTimeout(() => showWords(true), INTRO.wordsAfter); };
     engine.onCue = name => { if (name === "eye") showVision(); };
     // a press on the loop: the eye lights up as the wave comes back through the crossing (not for the opening's own whip)
-    engine.onPulse = (seconds, opening) => { if (!opening) setTimeout(flare, seconds * 1000 * EYE.tapAt); };
+    // and when that light has gone all the way round, the eye blinks
+    engine.onPulse = (seconds, opening) => { if (!opening) { setTimeout(flare, seconds * 1000 * EYE.tapAt); setTimeout(blink, seconds * 1000); } };
     engine.quiet = reelPlaying;
     engine.onStillResize = redrawStill;              // the still frame after a change of size: drawn once more (see SAFARI below)
     if (performance.now() > INTRO.latest) showWords(true);      // a slow start: the words first, the flight behind them

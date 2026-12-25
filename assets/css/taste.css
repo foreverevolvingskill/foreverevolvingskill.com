@@ -152,6 +152,7 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
   fill: var(--c-cream); stroke: none;
 }
 /* the glow is a picture under the lines (see taste.html): no filter runs on the eye */
+.eye-base { transform-origin: 50% 64%; }   /* the line the eye closes to when it blinks (main.js, blink) */
 .eye-hot { opacity: 0; stroke: #fff; will-change: opacity; }
 .eye-hot .core { fill: #fff; }
 /* 24 Dec, the owner: when the wave passes, ONLY THE CORE of the eye lights up, not the whole eye.
@@ -399,6 +400,9 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
 .inf .go .soon-line { flex: 0 0 100%; margin-top: 0.35rem; font-size: var(--t-small); line-height: 1.5; color: var(--c-teal); text-shadow: var(--type-halo); }
 .inf .go a[data-checkout][href]:not([href^="#"]) ~ .pre-soon,
 .inf .go a[data-checkout][href]:not([href^="#"]) ~ .soon-line { display: none; }
+/* store open: this line takes the place of "Pre-orders open soon." (24 Dec 2026, the legal chat's sentence) */
+.inf .go .open-line { display: none; flex: 0 0 100%; margin-top: 0.35rem; font-size: var(--t-small); line-height: 1.5; color: var(--c-teal); text-shadow: var(--type-halo); }
+.inf .go a[data-checkout][href]:not([href^="#"]) ~ .open-line { display: block; }
 .terms-line { margin-top: 0.75rem; font-size: var(--t-small); line-height: 1.5; color: var(--text-quiet); text-wrap: balance; }
 
 /* A short wide screen (a 1366 x 768 laptop): the words give up a little room so the object keeps at least 40% */
@@ -744,6 +748,24 @@ body.inf { font-size: var(--t-body); line-height: 1.6; }
   font-variant-numeric: tabular-nums;
 }
 .os-choice .os-say { font-weight: 600; color: var(--c-teal); }   /* the words to say */
+
+/* THE TWO BIG STEPS (24 Dec evening). An orange bracket beside the four steps: steps 1 to 3 are "1 Get Claude Code
+   ready", step 4 is "2 Open a new folder and tell it what to do". The list is a grid: the steps in the first column,
+   the two .os-sum items in the second, each as tall as the steps it gathers. To remove it: delete the .os-sum items
+   in taste.html and this block. */
+.os-choice .os-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(6.4rem, 30%, 10.5rem)); column-gap: 0.5rem; }
+.os-choice .os-steps li:not(.os-sum) { grid-column: 1; }
+.os-choice .os-steps li.os-sum {
+  counter-increment: none; grid-column: 2; padding: 0.55rem 0; border-top: 0;
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-head); font-weight: 600; font-size: var(--t-small); line-height: 1.3; color: var(--text); overflow-wrap: normal;
+}
+.os-choice .os-steps li.os-sum::before { content: none; }
+.os-choice .os-steps li.os-sum-a { grid-row: 1 / span 3; }
+.os-choice .os-steps li.os-sum-b { grid-row: 4; }
+.os-choice .os-sum b { display: block; font-size: var(--t-lead); line-height: 1.1; color: #FFA53B; }
+.os-choice .os-brace { flex: none; width: 14px; height: 100%; overflow: visible; fill: none; stroke: #FFA53B; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.os-choice .os-brace path { vector-effect: non-scaling-stroke; }
 
 /* one small line for that system */
 .os-choice .os-note { margin-top: 0; padding-top: 0.95rem; border-top: 1px solid var(--line); font-size: var(--t-small); line-height: 1.5; color: var(--text-soft); text-wrap: pretty; }
