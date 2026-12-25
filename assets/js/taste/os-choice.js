@@ -21,13 +21,21 @@ for (const block of document.querySelectorAll(".os-choice")) {
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
   if (!list || tabs.length < 2 || panels.some(panel => !panel)) continue;   // not the markup this file knows: leave both lists as they are
 
-  const choose = (os, focus) => {
+  // play = the visitor picked this system themselves (a click, a tap or a key): its install video starts from the
+  // beginning, without sound; the other one stops. On load nothing plays: the video waits with its cover.
+  // (The owner, 25 Dec: "have it play on the website after they click the corresponding how to install".)
+  const choose = (os, focus, play) => {
     tabs.forEach((tab, i) => {
       const on = tab.dataset.os === os;
       tab.setAttribute("aria-selected", String(on));
       tab.tabIndex = on ? 0 : -1;                      // one stop for the Tab key; the arrows move inside
       panels[i].toggleAttribute("data-off", !on);
       if (on && focus) tab.focus();
+      const video = panels[i].querySelector("video");
+      if (video) {
+        if (on && play) { video.muted = true; try { video.currentTime = 0; } catch (e) {} const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+        else if (!on) video.pause();
+      }
     });
     block.dataset.os = os;
   };
@@ -42,14 +50,14 @@ for (const block of document.querySelectorAll(".os-choice")) {
 
   list.addEventListener("click", e => {
     const tab = e.target.closest('[role="tab"]');
-    if (tab) choose(tab.dataset.os);
+    if (tab) choose(tab.dataset.os, false, true);
   });
   list.addEventListener("keydown", e => {
     const at = tabs.indexOf(document.activeElement);
     const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
     if (at < 0 || to === undefined) return;
     e.preventDefault();
-    choose(tabs[(to + tabs.length) % tabs.length].dataset.os, true);
+    choose(tabs[(to + tabs.length) % tabs.length].dataset.os, true, true);
   });
 
   const mine = systemOf();

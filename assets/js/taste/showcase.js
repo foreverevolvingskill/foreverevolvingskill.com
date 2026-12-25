@@ -10,10 +10,10 @@ if (document.querySelector(".fes-show")) {
    Paths are relative to the page (taste.html). Poster = a still shown before loading.
    ===================================================================== */
 var SHOWCASE = {
-  hero: { video: "assets/video/showcase/best-loop.mp4", poster: "assets/img/showcase/best-loop.webp" }, // 24 Dec: the 5 s loop of best moments the owner asked for (showcase\\teaser\\, made by the video chat). Before it: r38-web.mp4
+  hero: { video: "assets/video/showcase/trailer-site.mp4", poster: "assets/img/showcase/trailer-site.webp" }, // 25 Dec: the owner pinned his trailer (beta3, site version: showcase\\trailer-site\\, made by the video chat). Before it: best-loop.mp4, r38-web.mp4
   niches: [
-    { name: "Flower shop", said: "make a reel about my flower shop, bouquets from €25, sent today, order online",
-      also: "two brand colours, a font, the shop's name and one picture",
+    { name: "Flower shop", said: "make a reel about my flower shop Bloom, bouquets from $20, sent today, order online",
+      also: "two brand colours, a font and one picture",
       free:    { video: "assets/video/showcase/flowers-free.mp4", poster: "assets/img/showcase/flowers-free.webp" },
       premium: { video: "assets/video/showcase/flowers-premium.mp4", poster: "assets/img/showcase/flowers-premium.webp" } },
     { name: "Burger place", said: "make a reel about my smash burger place, the double was €12 and is €9 this week",
