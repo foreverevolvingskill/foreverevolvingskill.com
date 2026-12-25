@@ -329,11 +329,35 @@ let reelPlaying = false;
       else { userPaused = true; v.pause(); }
     });
   }
+  // Sound: the reel starts silent. A tap on the phone (not on the pause button) turns the sound on and starts the
+  // reel from the beginning; another tap turns it off. Only one video on the page has sound at a time: the
+  // showcase tiles go quiet when this one speaks (and showcase.js quiets this one when a tile is tapped).
+  const phone = document.getElementById("phone"), snd = document.querySelector(".reel-sound");
+  const setSound = on => {
+    v.muted = !on;
+    if (snd) { snd.textContent = on ? "Sound on. Tap to mute" : "Tap for sound"; snd.setAttribute("aria-pressed", String(on)); }
+    if (phone) phone.classList.toggle("sound-on", on);
+  };
+  if (phone && snd) {
+    snd.hidden = false;
+    phone.addEventListener("click", e => {
+      if (e.target.closest(".reel-toggle")) return;
+      const on = v.muted;
+      if (on) {
+        document.querySelectorAll(".fes-show video").forEach(o => { o.muted = true; const tile = o.closest(".fs-tile"); if (tile) tile.classList.remove("on"); });
+        userPaused = false;
+        try { v.currentTime = 0; } catch (err) {}
+        setSound(true);
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else setSound(false);
+    });
+    v.addEventListener("volumechange", () => { if (v.muted && phone.classList.contains("sound-on")) setSound(false); });
+  }
   sync();
   if (!("IntersectionObserver" in window)) return;
   new IntersectionObserver(en => {
     if (en[0].isIntersecting && !lessMotion.matches && !userPaused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-    else if (!en[0].isIntersecting) v.pause();
+    else if (!en[0].isIntersecting) { v.pause(); if (!v.muted) setSound(false); }   // off screen: it stops, and stops talking
   }, { threshold: 0.45 }).observe(v);
 })();
 

@@ -46,6 +46,7 @@ var SHOWCASE = {
     tile.addEventListener('click',function(){
       var v=tile.querySelector('video');var turnOn=v.muted;
       document.querySelectorAll('.fes-show video').forEach(function(o){o.muted=true;o.closest('.fs-tile').classList.remove('on');});
+      var top=document.getElementById('reel');if(top&&turnOn)top.muted=true;   // the trailer in the top phone goes quiet too (main.js resets its label)
       if(turnOn){v.muted=false;v.currentTime=0;v.play();tile.classList.add('on');}
     });
   }
