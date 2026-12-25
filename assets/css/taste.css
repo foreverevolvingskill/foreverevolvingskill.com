@@ -994,3 +994,7 @@ html:not(.js) .fes-show { display: none; }
   position: absolute; left: 0; top: -0.9em; bottom: -0.9em; width: 6em; opacity: 0; pointer-events: none; letter-spacing: 0;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent); mix-blend-mode: screen; filter: blur(10px);
 }
+
+/* The music credit under the phone at the top (25 Dec: the trailer plays there now). */
+figcaption .reel-credit { display: block; margin-top: 0.45rem; font-size: 0.72rem; line-height: 1.4; opacity: 0.6; }
+figcaption .reel-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

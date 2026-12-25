@@ -53,8 +53,9 @@ var SHOWCASE = {
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
     if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}else{v.pause();}});},{threshold:.35});
 
+  // 25 Dec: the gold frame is off the page (the trailer plays in the phone at the top). If the frame comes back, this fills it again.
   var hero=document.getElementById('fs-hero-tile');
-  var hv=makeVideo(SHOWCASE.hero.video,SHOWCASE.hero.poster);hero.insertBefore(hv,hero.firstChild);wire(hero);io.observe(hv);
+  if(hero){var hv=makeVideo(SHOWCASE.hero.video,SHOWCASE.hero.poster);hero.insertBefore(hv,hero.firstChild);wire(hero);io.observe(hv);}
 
   var tabs=document.getElementById('fs-tabs'),box=document.getElementById('fs-niches');
   function col(kind,item,diff){
