@@ -62,21 +62,21 @@
       <div class="vision-eye">
         <svg class="eye-base" viewBox="36 128 290 180" focusable="false">
           <defs>
-            <linearGradient id="fes-core" gradientUnits="userSpaceOnUse" x1="0" y1="210" x2="0" y2="152"><stop offset="0" stop-color="#58C79C"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+            <linearGradient id="fes-core" gradientUnits="userSpaceOnUse" x1="0" y1="198" x2="0" y2="146"><stop offset="0" stop-color="#58C79C"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
             <linearGradient id="fes-blend" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="142"><stop offset="0" stop-color="#58C79C"/><stop offset="0.55" stop-color="#A9E2CC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
             <radialGradient id="fes-core-glow"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.4" stop-color="#CFEFE4" stop-opacity="0.4"/><stop offset="1" stop-color="#58C79C" stop-opacity="0"/></radialGradient>
             <clipPath id="eye-in"><path d="M173 288 Q181 304 189 288 C 200 262, 232 240, 274 238 C 300 237, 316 226, 304 210 C 270 164, 224 142, 181 142 C 138 142, 92 164, 58 210 C 46 226, 62 237, 88 238 C 130 240, 162 262, 173 288 Z"/></clipPath>
           </defs>
           <image class="glow" aria-hidden="true" href="assets/img/taste/eye-glow.webp" x="-34" y="14" width="430" height="364"/>
-          <circle class="core" cx="181" cy="181" r="29"/>
-          <circle class="core-line" cx="181" cy="181" r="29"/>
+          <path class="core" clip-path="url(#eye-in)" d="M151 130 L151 152 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 152 L211 130 Z"/>
+          <path class="core-line" d="M151 146 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 146"/>
           <path class="body" d="M173 288 Q181 304 189 288 C 200 262, 232 240, 274 238 C 300 237, 316 226, 304 210 C 270 164, 224 142, 181 142 C 138 142, 92 164, 58 210 C 46 226, 62 237, 88 238 C 130 240, 162 262, 173 288 Z"/>
         </svg>
         <svg class="eye-hot" aria-hidden="true" viewBox="36 128 290 180" focusable="false">
           <image class="glow" href="assets/img/taste/eye-glow-hot.webp" x="-34" y="14" width="430" height="364"/>
-          <ellipse class="core-glow" cx="181" cy="181" rx="60" ry="58"/>
-          <circle class="core" cx="181" cy="181" r="29"/>
-          <circle class="core-line" cx="181" cy="181" r="29"/>
+          <ellipse class="core-glow" cx="181" cy="170" rx="62" ry="54"/>
+          <path class="core" clip-path="url(#eye-in)" d="M151 130 L151 152 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 152 L211 130 Z"/>
+          <path class="core-line" d="M151 146 C 151 180, 164 198, 181 198 C 198 198, 211 180, 211 146"/>
           <path class="body" d="M173 288 Q181 304 189 288 C 200 262, 232 240, 274 238 C 300 237, 316 226, 304 210 C 270 164, 224 142, 181 142 C 138 142, 92 164, 58 210 C 46 226, 62 237, 88 238 C 130 240, 162 262, 173 288 Z"/>
         </svg>
       </div>
