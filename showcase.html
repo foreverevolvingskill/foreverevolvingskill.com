@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Evolving Skill. Every reel from one sentence.</title>
+<meta name="description" content="A gallery of reels made with Forever Evolving Skill. Each one started as one sentence. Tap a reel to play it with sound.">
+<!-- PREVIEW (27 Dec 2026): the deeper showcase. Not linked from anywhere and not live. HOME_PATCH.md in this folder
+     says how it would be joined to the home page. Remove the next line only when this page goes live. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04060B">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preload" href="assets/fonts/Outfit/outfit-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/showcase-deep.css">
+<!-- Without JavaScript there is no gallery: one line and the way home stand in its place. -->
+<noscript><style>.sd-tools, .sd-grid { display: none !important; }</style></noscript>
+</head>
+<body>
+
+<a class="sd-skip" href="#gallery">Skip to the reels</a>
+
+<!-- The top bar stays in view: the logo goes home, and the two ways to get the skill are always one tap away.
+     LINKS HOME: this page has five links to the home page (two here, one in the lines without JavaScript, two at
+     the end). They point at ./ while this is a preview. HOME_PATCH.md says what they become. -->
+<header class="sd-top">
+  <div class="sd-wrap">
+    <a class="sd-brand" href="./" aria-label="Forever Evolving Skill, home">
+      <img src="assets/img/logo-96.png" width="44" height="44" alt="">
+      <span>Forever Evolving Skill</span>
+    </a>
+    <nav class="sd-get" aria-label="Get the skill">
+      <a class="sd-quiet" href="./#free">Free skill</a>
+      <a class="sd-button" href="./#preorder">Pre-order<span class="sd-long"> premium</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="sd-hero" aria-labelledby="sd-h">
+    <div class="sd-wrap">
+      <p class="sd-eyebrow">Made with FES</p>
+      <h1 id="sd-h">One sentence in.<br> <em>A reel out.</em></h1>
+      <p class="sd-lead">Every reel here started as one sentence. Nothing in them was edited by hand.</p>
+    </div>
+  </section>
+
+  <section id="gallery" class="sd-gallery" aria-label="The reels">
+    <div class="sd-wrap">
+      <!-- The filter buttons and the cards are built by showcase-deep.js from reels-list.js. -->
+      <div class="sd-tools">
+        <div class="sd-filters" id="sd-filters" role="group" aria-label="Show reels for"></div>
+        <p class="sd-count" id="sd-count" role="status"></p>
+      </div>
+      <div class="sd-grid" id="sd-grid"></div>
+      <noscript>
+        <p class="sd-empty">The gallery needs JavaScript. <a href="./#see">Watch the trailer on the home page.</a></p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="sd-end" aria-labelledby="sd-end-h">
+    <div class="sd-wrap">
+      <h2 id="sd-end-h">Now say yours.</h2>
+      <div class="sd-end-go">
+        <a class="sd-button sd-big" href="./#preorder">Pre-order premium</a>
+        <a class="sd-button sd-big sd-ghost" href="./#free">Free skill by email</a>
+      </div>
+      <!-- Words from the home page (the Monthly card and the small print under the offers). Change them there first. -->
+      <p class="sd-fine">Premium: $1 first month. Then $19.99 a month. Cancel any time. The free edition is yours by email.</p>
+      <p class="sd-fine">You need a paid Claude plan with Claude Code, and Node.js. Works on Windows and Mac.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="sd-foot">
+  <div class="sd-wrap">
+    <p>The businesses, prices, people and stories in these reels are invented examples. Forever Evolving Skill is an independent product. It is not made by, endorsed by or affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic. This page uses no cookies and no trackers.</p>
+  </div>
+</footer>
+
+<script src="assets/js/showcase-reels.js" defer></script>
+<script src="assets/js/showcase-deep.js" defer></script>
+</body>
+</html>
