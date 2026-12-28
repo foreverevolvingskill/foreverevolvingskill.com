@@ -1,0 +1,30 @@
+/* THE FILM on showcase.html (preview of 28 Dec 2026): one block in the first section, above the reels.
+   Loaded after showcase-deep.css and built on it: the phone frame, the round play button, the seconds label and
+   the progress bar are that file's own (.sd-phone, .sd-screen, .sd-play, .sd-secs, .sd-bar). This file only places
+   the block and gives it the playing states, which showcase-deep.css has for the reel cards only.
+   No pictures or fonts are named here. To take the film off the page: remove its block, this file's line and the
+   script's line from showcase.html; nothing else depends on this file. */
+
+.sd-film { display: grid; justify-items: center; gap: 0.7rem; margin: 1.1rem auto 0; scroll-margin-top: calc(var(--top-h) + 1rem); }
+.sd-film .sd-phone { --w: min(62vw, 280px); margin-top: 0; background: linear-gradient(#000, #000) padding-box, var(--metal-teal) border-box; }
+.sd-film figcaption { font-size: 0.95rem; line-height: 1.4; color: var(--soft); text-align: center; }
+.sd-film figcaption strong { font-family: var(--font-head); font-weight: 600; color: var(--cream); }
+.sd-film figcaption a { color: var(--teal); text-underline-offset: 0.2em; }
+
+/* the playing states (the same look as a playing reel card) */
+.sd-film.is-playing .sd-phone { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 1.5rem 3rem -1rem #000, 0 0 3.5rem rgba(88, 199, 156, 0.3); }
+.sd-film.is-playing .sd-play { opacity: 0; transform: scale(0.7); }
+.sd-film.is-loading .sd-play { animation: sd-pulse 0.9s ease-in-out infinite alternate; }
+.sd-film.is-playing .sd-secs { opacity: 0; }
+.sd-film.is-started .sd-bar { opacity: 1; }
+
+/* A wide screen: the words stand on the left, the film on the right, and the reels start right under them. */
+@media (min-width: 900px) {
+  .sd-hero:has(.sd-film) .sd-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto 1fr; column-gap: clamp(2rem, 6vw, 5rem); text-align: left; }
+  .sd-hero:has(.sd-film) .sd-eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
+  .sd-hero:has(.sd-film) h1 { grid-column: 1; grid-row: 2; }
+  .sd-hero:has(.sd-film) h1 br { display: inline; }
+  .sd-hero:has(.sd-film) .sd-lead { grid-column: 1; grid-row: 3; align-self: start; margin-inline: 0; max-width: 30rem; text-wrap: pretty; }
+  .sd-film { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .sd-film .sd-phone { --w: 236px; }
+}

@@ -7,7 +7,6 @@
 <meta name="description" content="A gallery of reels made with Forever Evolving Skill. Each one started as one sentence. Tap a reel to play it with sound.">
 <!-- PREVIEW (27 Dec 2026): the deeper showcase. Not linked from anywhere and not live. HOME_PATCH.md in this folder
      says how it would be joined to the home page. Remove the next line only when this page goes live. -->
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#04060B">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -15,6 +14,7 @@
 <link rel="preload" href="assets/fonts/Outfit/outfit-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/showcase-deep.css">
+<link rel="stylesheet" href="assets/css/showcase-film.css">
 <!-- Without JavaScript there is no gallery: one line and the way home stand in its place. -->
 <noscript><style>.sd-tools, .sd-grid { display: none !important; }</style></noscript>
 </head>
@@ -44,6 +44,21 @@
       <p class="sd-eyebrow">Made with FES</p>
       <h1 id="sd-h">One sentence in.<br> <em>A reel out.</em></h1>
       <p class="sd-lead">Every reel here started as one sentence. Nothing in them was edited by hand.</p>
+      <!-- THE FILM (28 Dec 2026): the 30-second film, above the reels. Nothing plays by itself: a press plays it
+           with sound, and only then is the file fetched. ON 7 JANUARY (launch): its end card says "12 months for
+           $120 until launch". Swap the film or take this block out that day. Files: assets/css/showcase-film.css,
+           assets/js/showcase-film.js, assets/video/showcase/fes-film-30.mp4, assets/img/showcase/fes-film-30.webp. -->
+      <figure class="sd-film" id="film">
+        <div class="sd-phone">
+          <button type="button" class="sd-screen sd-film-screen" data-src="assets/video/showcase/fes-film-30.mp4" aria-label="Play the film, 30 seconds, with sound">
+            <img src="assets/img/showcase/fes-film-30.webp" width="540" height="960" alt="">
+            <span class="sd-play" aria-hidden="true"><span class="sd-tri"></span></span>
+            <span class="sd-secs">30 s</span>
+            <span class="sd-bar" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+        <figcaption><strong>The film.</strong> 30 seconds. <noscript><a href="assets/video/showcase/fes-film-30.mp4">Watch it</a></noscript></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -83,5 +98,6 @@
 
 <script src="assets/js/showcase-reels.js" defer></script>
 <script src="assets/js/showcase-deep.js" defer></script>
+<script src="assets/js/showcase-film.js" defer></script>
 </body>
 </html>
