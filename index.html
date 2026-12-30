@@ -95,6 +95,7 @@
           </div>
           <p class="live" id="live" hidden>We are live.</p>
           <p class="when">Launching <strong>January 7, 2027</strong> at <strong>11:47 a.m. New York time</strong></p>
+          <p class="when" id="local" hidden></p>
         </div>
         <div class="go">
           <a class="button" data-checkout="monthly" href="#preorder">Pre-order · $1</a>
@@ -119,6 +120,7 @@
           <p class="soon-line">Pre-orders open soon.</p>
           <p class="open-line">Pre-orders are open. You get premium on January 1, 2027.</p>
           <p class="terms-line">$1 today. Then $19.99 every month from <span class="day">February 1, 2027,</span> until you cancel. <span class="sentence">Cancel online any time.</span></p>
+          <p class="terms-line">It runs on your Windows PC or Mac, inside the Claude app. It is not a phone app.</p>
         </div>
       </div>
     </div>
@@ -217,8 +219,8 @@
           <p class="terms-line">$120 today, once. Nothing more is charged. This offer ends at launch.</p>
         </article>
       </div>
-      <p class="fine center rise" style="--d: 3">Prices in US dollars. No VAT is added. You also need a paid Claude plan with Claude Code, and Node.js. Works on Windows and Mac. We cannot sell to the United Kingdom yet. The free edition is yours by email.</p>
-      <p class="fine center rise" style="--d: 3">No limit from us on reels. We never charge per video. Your own Claude plan's limits still apply.</p>
+      <p class="fine center rise" style="--d: 3">Prices in US dollars. No VAT is added. In the United States, sales tax is added at checkout where it applies. You also need a paid Claude plan with Claude Code, which you pay to Anthropic and is not in our price, and Node.js, which is free. Works on Mac, and on Windows with an Intel or AMD chip. We cannot sell to the United Kingdom yet. The free edition is yours by email.</p>
+      <p class="fine center rise" style="--d: 3">No limit from us on reels. We never charge per video. Your own Claude plan's limits still apply. One purchase is for one person. A company of four or more people also needs its own Remotion licence from remotion.dev.</p>
     </div>
   </section>
   <section id="more" class="band" data-stop aria-label="Share it or give it">
@@ -240,6 +242,7 @@
           <a class="button" data-checkout="gift" href="#gift">Give a year</a>
           <div class="mini-foot">
             <p class="terms-line">One payment. Never renews. They get it by email on <span class="day">January 1, 2027,</span> or straight away after that. They need their own paid Claude plan.</p>
+            <p class="terms-line">After you pay, reply to your order email with their name and email address.</p>
           </div>
         </article>
       </div>
@@ -249,9 +252,11 @@
     <div class="wrap split">
       <h2 id="need-h" class="rise">What you need.</h2>
       <ul class="need-list card rise" style="--d: 1">
-        <li>A paid Claude plan with Claude Code.</li>
-        <li>Node.js.</li>
-        <li>Works on Windows and Mac.</li>
+        <li>A computer. It is not a phone app.</li>
+        <li>A paid Claude plan with Claude Code. You pay Anthropic for it. It is not in our price.</li>
+        <li>Node.js. It is free.</li>
+        <li>A Mac, or Windows with an Intel or AMD chip. Windows laptops with a Snapdragon (ARM) chip are not supported.</li>
+        <li>About 2 GB of free disk space.</li>
       </ul>
       <div class="os-choice card rise" style="--d: 2" role="group" aria-labelledby="os-h">
         <h3 class="os-label" id="os-h">Windows or Mac.</h3>
@@ -268,7 +273,7 @@
               <li>Install Node.js from nodejs.org. Take the file that ends in x64.msi.</li>
               <li>Quit Claude. Open it again from the Start menu.</li>
               <li>In Claude: Plugins, Add, Upload plugin. Choose the zip.</li>
-              <li>Open a new empty folder. Say: <strong class="os-say">"set up the forever evolving skill"</strong></li>
+              <li>In Claude, open the Code tab and choose a new empty folder. Say: <strong class="os-say">"set up the forever evolving skill"</strong></li>
               <li class="os-sum os-sum-a"><svg class="os-brace" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 1 C 9 1, 10 5, 10 11 L 10 41 C 10 47, 12 50, 18 50 C 12 50, 10 53, 10 59 L 10 89 C 10 95, 9 99, 2 99"/></svg><span><b>1</b> Get Claude Code ready.</span></li>
               <li class="os-sum os-sum-b"><svg class="os-brace" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 1 C 9 1, 10 5, 10 11 L 10 41 C 10 47, 12 50, 18 50 C 12 50, 10 53, 10 59 L 10 89 C 10 95, 9 99, 2 99"/></svg><span><b>2</b> Open a new folder and tell it what to do.</span></li>
             </ol>
@@ -287,7 +292,7 @@
               <li>Install Node.js from nodejs.org. Take the file that ends in .pkg.</li>
               <li>Quit Claude with Cmd+Q. Open it from Applications.</li>
               <li>In Claude: Plugins, Add, Upload plugin. Choose the zip.</li>
-              <li>Open a new empty folder. Say: <strong class="os-say">"set up the forever evolving skill"</strong></li>
+              <li>In Claude, open the Code tab and choose a new empty folder. Say: <strong class="os-say">"set up the forever evolving skill"</strong></li>
               <li class="os-sum os-sum-a"><svg class="os-brace" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 1 C 9 1, 10 5, 10 11 L 10 41 C 10 47, 12 50, 18 50 C 12 50, 10 53, 10 59 L 10 89 C 10 95, 9 99, 2 99"/></svg><span><b>1</b> Get Claude Code ready.</span></li>
               <li class="os-sum os-sum-b"><svg class="os-brace" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 1 C 9 1, 10 5, 10 11 L 10 41 C 10 47, 12 50, 18 50 C 12 50, 10 53, 10 59 L 10 89 C 10 95, 9 99, 2 99"/></svg><span><b>2</b> Open a new folder and tell it what to do.</span></li>
             </ol>
@@ -322,7 +327,7 @@
         </details>
         <details>
           <summary>Does it work on a Mac?</summary>
-          <div><p>Works on Windows and Mac.</p></div>
+          <div><p>Works on Mac, and on Windows with an Intel or AMD chip. Windows laptops with a Snapdragon (ARM) chip are not supported.</p></div>
         </details>
         <details>
           <summary>What does premium add?</summary>
@@ -368,6 +373,7 @@
         <p class="soon-line">Pre-orders open soon.</p>
           <p class="open-line">Pre-orders are open. You get premium on January 1, 2027.</p>
         <p class="terms-line">$1 today. Then $19.99 every month from <span class="day">February 1, 2027,</span> until you cancel. <span class="sentence">Cancel online any time.</span></p>
+        <p class="terms-line">It runs on your Windows PC or Mac, inside the Claude app. It is not a phone app.</p>
       </div>
     </div>
   </div>
